@@ -21,7 +21,7 @@ const COPY: Record<'id' | 'en', Copy> = {
     title: 'Kenalan sama',
     titleAccent: 'Ngelamar',
     intro:
-      'Capek ngelamar kerja tapi riwayatnya berantakan? Ngelamar bantu kamu catat, pantau, dan tindaklanjuti semua lamaran di satu tempat yang rapi. Dibangun langsung oleh tim IDKA, gratis, dan data kamu tetap milik kamu.',
+      'Capek ngelamar kerja tapi riwayatnya berantakan? Ngelamar bantu kamu catat status, jadwal seleksi, dan tindak lanjut di satu tempat. Ada widget layar utama dan sinkron ke kalender HP. Gratis, tanpa iklan, data tetap milik kamu.',
     ctaDetail: 'Lihat Detail',
     ctaDownload: 'Unduh Ngelamar Gratis',
     downloadNote: 'Gratis. Tanpa iklan. Data kamu tetap milik kamu.',
@@ -35,7 +35,7 @@ const COPY: Record<'id' | 'en', Copy> = {
     title: 'Say hello to',
     titleAccent: 'Ngelamar',
     intro:
-      'Tired of job hunting while your application history is a mess? Ngelamar helps you record, track, and follow up every application in one tidy place. Built by the IDKA team, completely free, and your data stays yours.',
+      'Tired of job hunting while your application history is a mess? Ngelamar helps you log statuses, selection dates, and follow-ups in one place. It includes home-screen widgets and phone-calendar sync. Free, no ads, and your data stays yours.',
     ctaDetail: 'See Details',
     ctaDownload: 'Download Ngelamar Free',
     downloadNote: 'Free. No ads. Your data stays yours.',

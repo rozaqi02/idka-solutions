@@ -25,41 +25,43 @@ const NGELAMAR_DETAIL: Record<'id' | 'en', NgelamarDetail> = {
   id: {
     featuresTitle: 'Yang ada di aplikasinya',
     features: [
-      'Catat lamaran lengkap dengan status dari tersimpan, draft, dikirim, tes, interview, offering, sampai diterima atau ditolak. Timeline-nya tidak menimpa riwayat lama.',
-      'Tempel tautan atau teks lowongan dari LinkedIn, Jobstreet, Glints, Indeed, atau Kalibrr — atau bagikan langsung dari aplikasi lain. Foto poster dan logo perusahaan bisa diambil dari kamera atau galeri.',
-      'Penilai gaji membandingkan tawaran dengan UMR kota 2025/2026, plus estimasi take-home, PPh 21, dan BPJS.',
-      'Kalender rekrutmen (lamaran, seleksi, tindak lanjut, tenggat) dan pengingat interview di ponsel, plus widget di layar utama.',
-      'Persiapan karier: checklist berkas, simulasi interview, template chat/email HR, dan pintasan ke portal loker.',
-      'Data disimpan terenkripsi di perangkat dan tetap bisa dibuka tanpa sinyal. Cadangan opsional ke akun Google, plus ekspor ZIP berkata sandi.',
+      'Catat lamaran cepat atau lengkap, dengan status dari tersimpan, draft, dikirim, tes, interview, offering, sampai diterima atau ditolak. Riwayat tahapan tidak menimpa catatan lama.',
+      'Tempel tautan atau teks lowongan dari LinkedIn, Jobstreet, Glints, Indeed, atau Kalibrr, atau impor Excel/CSV. Foto poster dan logo perusahaan bisa dari kamera atau galeri.',
+      'Penilai gaji membandingkan tawaran dengan UMR kota, plus estimasi take-home, PPh 21, dan BPJS.',
+      'Kalender rekrutmen untuk lamaran, seleksi, tindak lanjut, dan tenggat. Bisa disinkronkan ke kalender HP, plus pengingat di ponsel.',
+      'Widget layar utama dalam 4 ukuran, termasuk widget kalender agenda seleksi.',
+      'Ruang karier: pintasan portal loker, checklist berkas, latihan interview, dan template pesan HR.',
+      'Data tersimpan terenkripsi di perangkat dan tetap bisa dibuka tanpa sinyal. Cadangan ke akun Google bersifat opsional.',
     ],
     specsTitle: 'Spesifikasi',
     specs: [
-      { label: 'Sistem operasi', value: 'Android 7.0 atau lebih baru' },
-      { label: 'Ukuran unduhan', value: '64.1 MB, satu berkas untuk semua ponsel' },
+      { label: 'Sistem operasi', value: 'Android 7.0 atau lebih baru, ponsel 64-bit' },
+      { label: 'Ukuran unduhan', value: '23.5 MB (APK arm64)' },
       { label: 'Koneksi internet', value: 'Tidak wajib. Perlu hanya untuk cadangan, portal, dan notifikasi' },
-      { label: 'Izin utama', value: 'Notifikasi (pengingat) dan kamera (foto poster/logo)' },
+      { label: 'Izin utama', value: 'Notifikasi, kamera, foto/berkas, dan kalender HP' },
       { label: 'Harga', value: 'Gratis, tanpa iklan' },
-      { label: 'Versi rilis', value: 'v2.30.0 (Build 248)' },
+      { label: 'Versi rilis', value: 'v2.32.0 (Build 250)' },
     ],
   },
   en: {
     featuresTitle: 'What is inside the app',
     features: [
-      'Log applications with statuses from saved, draft, sent, tests, interviews, and offering, through to accepted or rejected. The timeline keeps earlier history instead of overwriting it.',
-      'Paste a job link or posting text from LinkedIn, Jobstreet, Glints, Indeed, or Kalibrr — or share it straight from another app. Poster photos and company logos can come from the camera or gallery.',
-      'A salary checker compares an offer with 2025/2026 city minimum wages, plus estimated take-home, income tax, and social-security deductions.',
-      'A recruitment calendar (applications, selection, follow-up, deadlines) and interview reminders on the phone, plus a home-screen widget.',
-      'Career prep: document checklists, interview practice, HR chat/email templates, and shortcuts to job portals.',
-      'Data is stored encrypted on the device and stays readable without a signal. Optional backup to a Google account, plus a password-protected ZIP export.',
+      'Log applications quickly or in full, with statuses from saved, draft, sent, tests, interviews, and offering through to accepted or rejected. Stage history is kept instead of overwritten.',
+      'Paste a job link or posting text from LinkedIn, Jobstreet, Glints, Indeed, or Kalibrr, or import Excel/CSV. Poster photos and company logos can come from the camera or gallery.',
+      'A salary checker compares an offer with city minimum wages, plus estimated take-home, income tax, and social-security deductions.',
+      'A recruitment calendar for applications, selection, follow-up, and deadlines. It can sync to the phone calendar, with reminders on the device.',
+      'Home-screen widgets in 4 sizes, including a selection-agenda calendar widget.',
+      'Career hub: job-portal shortcuts, document checklists, interview practice, and HR message templates.',
+      'Data is stored encrypted on the device and stays readable without a signal. Google account backup is optional.',
     ],
     specsTitle: 'Specifications',
     specs: [
-      { label: 'Operating system', value: 'Android 7.0 or newer' },
-      { label: 'Download size', value: '64.1 MB, one file for every phone' },
+      { label: 'Operating system', value: 'Android 7.0 or newer, 64-bit phones' },
+      { label: 'Download size', value: '23.5 MB (arm64 APK)' },
       { label: 'Internet connection', value: 'Optional. Needed only for backup, portals, and notifications' },
-      { label: 'Main permissions', value: 'Notifications (reminders) and camera (poster/logo photos)' },
+      { label: 'Main permissions', value: 'Notifications, camera, photos/files, and the phone calendar' },
       { label: 'Price', value: 'Free, no ads' },
-      { label: 'Release version', value: 'v2.30.0 (Build 248)' },
+      { label: 'Release version', value: 'v2.32.0 (Build 250)' },
     ],
   },
 }
@@ -75,8 +77,8 @@ export default function Produk() {
   usePageTitle({
     title: lang === 'en' ? 'Products' : 'Produk',
     description: lang === 'en'
-      ? 'IDKA Solutions digital products — SME Dashboard and Ngelamar, a personal job application companion.'
-      : 'Produk digital IDKA Solutions — Dashboard UMKM dan Ngelamar, teman pribadi untuk melacak lamaran kerja.',
+      ? 'IDKA Solutions digital products: SME Dashboard and Ngelamar, a personal job application companion.'
+      : 'Produk digital IDKA Solutions: Dashboard UMKM dan Ngelamar, teman pribadi untuk melacak lamaran kerja.',
     path: '/produk',
   })
 

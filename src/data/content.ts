@@ -252,11 +252,11 @@ export const portfolio = [
     id: 7,
     title: 'Ngelamar App (v2.32.0)',
     category: 'Mobile App',
-    period: 'Ags 2026',
+    period: 'Sep 2026',
     screenshot: '/portfolio/ngelamar-app.webp',
     url: '/Ngelamar.apk',
-    description: 'Teman pribadi untuk mencatat dan memantau lamaran kerja, dengan desain modern, cadangan terenkripsi ke akun Google, dan data yang tetap bisa dibuka tanpa internet.',
-    longDescription: 'Dilengkapi status lamaran lengkap, foto poster dari kamera, penilai gaji berdasarkan UMR kota, kalender rekrutmen, cadangan ke akun Google, dan data yang tetap bisa dibuka tanpa internet. Siap diunduh secara gratis.',
+    description: 'Tracker lamaran kerja pribadi: catat status, kalender seleksi, widget layar utama, dan data terenkripsi di HP. APK 23.5 MB untuk Android 64-bit.',
+    longDescription: 'Catat cepat atau lengkap, impor tautan atau Excel, nilai tawaran gaji vs UMR, kalender rekrutmen yang bisa disinkron ke kalender HP, plus widget 4 ukuran. Data tetap di perangkat, cadangan Google opsional. Gratis, tanpa iklan. v2.32.0.',
     tech: ['Flutter', 'Dart', 'Riverpod', 'Hive', 'Supabase', 'Firebase'],
     tags: ['Mobile App', 'Android', 'Career CRM', 'Offline First'],
     color: '#5e17eb',
@@ -337,7 +337,7 @@ export const teamMembers = [
   },
 ];
 
-/** Produk digital internal — coming soon */
+/** Produk digital internal: coming soon */
 export const products = [
   {
     id: 'dashboard-umkm',
@@ -350,7 +350,7 @@ export const products = [
   {
     id: 'ngelamar',
     title: 'Ngelamar App',
-    tagline: 'Teman pribadi untuk mencatat dan memantau lamaran kerja, dengan status lengkap, penilai gaji UMR, kalender rekrutmen, cadangan ke akun Google, dan data yang tetap bisa dibuka tanpa internet.',
+    tagline: 'Catat dan pantau lamaran kerja di HP: status lengkap, kalender seleksi, widget layar utama, penilai gaji UMR, dan data terenkripsi yang tetap bisa dibuka tanpa internet.',
     status: 'Rilis v2.32.0 (Siap Diunduh)',
     icon: 'smartphone',
     accent: 'emerald',
