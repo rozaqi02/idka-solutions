@@ -162,7 +162,7 @@ export default function HeroPortfolioShowcase() {
         <span className="hero__float-icon" aria-hidden="true">
           &#10003;
         </span>
-        <span>{lang === 'en' ? 'Live Website' : 'Website Live'}</span>
+        <span>{lang === 'en' ? 'Web & App Live' : 'Web & App Live'}</span>
       </div>
     </div>
   )

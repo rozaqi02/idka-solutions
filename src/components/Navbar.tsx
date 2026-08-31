@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import type { CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink, useLocation } from 'react-router-dom'
 import { company } from '../data/content'
@@ -59,7 +60,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 8)
+      const root = document.scrollingElement || document.documentElement
+      setScrolled(root.scrollTop > 8)
     }
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -168,6 +170,7 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   `localnav-sidebar__link${isActive ? ' localnav-sidebar__link--active' : ''}`
                 }
+                style={{ '--i': i } as CSSProperties}
                 end={link.to === '/'}
                 onClick={closeMenu}
               >

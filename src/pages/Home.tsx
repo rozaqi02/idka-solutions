@@ -172,7 +172,7 @@ function PortfolioPreviewCard({ item, delay }: { item: PortfolioItem; delay: num
 
   if (isExternal) {
     return (
-      <a href={liveUrl} target="_blank" rel="noopener noreferrer" className={cardClass} aria-label={`${item.title} - buka website live`}>
+      <a href={liveUrl} target="_blank" rel="noopener noreferrer" className={cardClass} aria-label={`${item.title} - ${item.url?.endsWith('.apk') ? (lang === 'en' ? 'download app' : 'unduh aplikasi') : (lang === 'en' ? 'open live website' : 'buka website live')}`}>
         {visual}{body}
       </a>
     )
@@ -282,11 +282,11 @@ export default function Home() {
 
   usePageTitle({
     title: lang === 'en'
-      ? 'IDKA Solutions | Professional Website & Mobile App Services'
-      : 'IDKA Solutions | Jasa Website Profesional untuk Bisnis',
+      ? 'IDKA Solutions | Website & Mobile App Services for Business'
+      : 'IDKA Solutions | Jasa Website & Aplikasi Mobile untuk Bisnis',
     description: lang === 'en'
-      ? 'IDKA Solutions helps SMEs, personal brands, and startups build modern websites & mobile apps that are functional and ready to support business growth.'
-      : 'IDKA Solutions membantu UMKM, personal brand, dan startup membangun website modern yang fungsional dan siap mendukung pertumbuhan bisnis.',
+      ? 'IDKA Solutions helps SMEs, personal brands, and startups build modern websites and mobile apps (Android/iOS) that are functional and ready to support business growth.'
+      : 'IDKA Solutions membantu UMKM, personal brand, dan startup membangun website modern dan aplikasi mobile (Android/iOS) yang fungsional dan siap mendukung pertumbuhan bisnis.',
     fullTitle: true,
     path: '/',
   })
@@ -306,10 +306,20 @@ export default function Home() {
       accent: 'indigo',
     },
     {
+      id: 'aplikasi-mobile',
+      icon: 'smartphone' as const,
+      badge: t.home.svc5Badge,
+      popular: true,
+      title: t.home.svc5Title,
+      description: t.home.svc5Desc,
+      tags: lang === 'en' ? ['Flutter / React Native', 'Android & iOS', 'MVP'] : ['Flutter / React Native', 'Android & iOS', 'MVP'],
+      accent: 'indigo',
+    },
+    {
       id: 'katalog-toko-online',
       icon: 'shopping-bag' as const,
       badge: t.home.svc2Badge,
-      popular: true,
+      popular: false,
       title: t.home.svc2Title,
       description: t.home.svc2Desc,
       tags: lang === 'en' ? ['Product Catalog', 'WhatsApp Order', 'Photo Gallery'] : ['Katalog Produk', 'WhatsApp Order', 'Galeri Foto'],
@@ -470,7 +480,7 @@ export default function Home() {
                 </div>
 
                 <div className="art-card__footer">
-                  <NavLink to="/layanan" className="art-card__btn-doodle">
+                  <NavLink to={svc.id === 'aplikasi-mobile' ? '/layanan#aplikasi-mobile' : '/layanan'} className="art-card__btn-doodle">
                     <span>{t.home.servicesViewDetail}</span>
                     <svg className="art-card__btn-arrow" width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M 2 7 Q 10 3, 18 7 M 15 2 L 21 7 L 15 12" />

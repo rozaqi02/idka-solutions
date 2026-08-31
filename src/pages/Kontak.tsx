@@ -17,6 +17,7 @@ type FormData = {
   whatsapp: string
   bisnis: string
   jenis_usaha: string
+  jenis_proyek: string
   tujuan_website: string
   jenis_website: string
   halaman: string
@@ -33,6 +34,7 @@ const initialForm: FormData = {
   whatsapp: '',
   bisnis: '',
   jenis_usaha: '',
+  jenis_proyek: '',
   tujuan_website: '',
   jenis_website: '',
   halaman: '',
@@ -43,40 +45,19 @@ const initialForm: FormData = {
   pesan: '',
 }
 
-const jenisWebsiteOptions = [
-  'Landing Page',
-  'Company Profile',
-  'Website Toko Sederhana',
-  'Website Portofolio',
-  'Website Jasa Profesional',
-  'Website Katalog Produk',
-  'Website Personal Brand',
-  'Website Event',
-  'Lainnya',
-]
-
-const budgetOptions = [
-  'Di bawah Rp 500 ribu',
-  'Rp 500 ribu - 1 juta',
-  'Rp 1 - 2 juta',
-  'Rp 2 - 5 juta',
-  'Di atas Rp 5 juta',
-  'Belum tahu / ingin konsultasi',
-]
-
 type KontakProps = {
   addToast?: (message: string, type?: ToastType) => void
 }
 
 const FORM_STEPS = [
   { id: 1, label: 'Data diri' },
-  { id: 2, label: 'Detail web' },
+  { id: 2, label: 'Detail proyek' },
   { id: 3, label: 'Timeline' },
 ] as const
 
 function getFormProgress(form: FormData) {
   const step1Done = Boolean(form.nama.trim() && form.bisnis.trim())
-  const step2Done = Boolean(form.tujuan_website.trim())
+  const step2Done = Boolean(form.tujuan_website.trim() || form.jenis_proyek)
   const step3Done = Boolean(
     form.budget || form.deadline.trim() || form.pesan.trim() || form.punya_domain,
   )
@@ -128,8 +109,8 @@ export default function Kontak({ addToast }: KontakProps) {
   usePageTitle({
     title: lang === 'en' ? 'Contact' : 'Kontak',
     description: lang === 'en'
-      ? 'Free consultation with IDKA Solutions. Share your website needs — we respond within 1–3 business hours.'
-      : 'Konsultasi gratis dengan IDKA Solutions. Sampaikan kebutuhan website bisnis Anda — kami balas dalam 1–3 jam kerja.',
+      ? 'Free consultation with IDKA Solutions. Share your website or mobile app needs — we respond within 1–3 business hours.'
+      : 'Konsultasi gratis dengan IDKA Solutions. Sampaikan kebutuhan website atau aplikasi mobile bisnis Anda — kami balas dalam 1–3 jam kerja.',
     path: '/kontak',
   })
 
@@ -151,7 +132,7 @@ export default function Kontak({ addToast }: KontakProps) {
     const newErrors: Partial<Record<keyof FormData, string>> = {}
     if (!form.nama.trim()) newErrors.nama = 'Nama wajib diisi'
     if (!form.bisnis.trim()) newErrors.bisnis = 'Nama bisnis wajib diisi'
-    if (!form.tujuan_website.trim()) newErrors.tujuan_website = 'Tujuan website wajib diisi'
+    if (!form.tujuan_website.trim()) newErrors.tujuan_website = lang === 'en' ? 'Project goal is required' : 'Tujuan proyek wajib diisi'
     if (!form.email.trim() && !form.whatsapp.trim()) {
       newErrors.email = 'Isi email atau nomor WhatsApp agar kami dapat menghubungi Anda'
       newErrors.whatsapp = 'Isi email atau nomor WhatsApp agar kami dapat menghubungi Anda'
@@ -212,7 +193,7 @@ export default function Kontak({ addToast }: KontakProps) {
 
     // Build WhatsApp message (primary conversion path)
     const msg = [
-      `Halo IDKA Solutions, saya ingin konsultasi website.`,
+      `Halo IDKA Solutions, saya ingin konsultasi website / aplikasi mobile.`,
       ``,
       `*Data Brief:*`,
       `Nama: ${form.nama}`,
@@ -220,11 +201,12 @@ export default function Kontak({ addToast }: KontakProps) {
       form.whatsapp ? `WhatsApp: ${form.whatsapp}` : '',
       `Bisnis: ${form.bisnis}`,
       `Jenis Usaha: ${form.jenis_usaha}`,
-      `Tujuan Website: ${form.tujuan_website}`,
-      `Jenis Website: ${form.jenis_website}`,
-      `Jumlah Halaman: ${form.halaman}`,
+      `Jenis Proyek: ${form.jenis_proyek}`,
+      `Tujuan Proyek: ${form.tujuan_website}`,
+      `Kategori: ${form.jenis_website}`,
+      `Skala Proyek: ${form.halaman}`,
       `Fitur Dibutuhkan: ${form.fitur}`,
-      `Sudah Punya Domain/Hosting: ${form.punya_domain}`,
+      `Domain / Hosting / Store: ${form.punya_domain}`,
       `Deadline: ${form.deadline}`,
       `Estimasi Budget: ${form.budget}`,
       form.pesan ? `\nPesan Tambahan: ${form.pesan}` : '',
@@ -265,7 +247,7 @@ export default function Kontak({ addToast }: KontakProps) {
             </h1>
             <p className="apple-hero__subtitle hero-in__item hero-in__item--sub">
               {t.kontak.heroSubtitle}{' '}
-              <strong className="apple-text-bold">{lang === 'en' ? 'All digital needs, in one clear step.' : 'Semua kebutuhan digital, dalam satu langkah yang jelas.'}</strong>
+              <strong className="apple-text-bold">{t.home.heroSubtitleBold}</strong>
             </p>
           </div>
         </div>
@@ -276,7 +258,7 @@ export default function Kontak({ addToast }: KontakProps) {
         <div className="container">
           <div className="kontak-grid">
             {/* Form */}
-            <div className="kontak-form-wrap art-card art-card--v1 reveal reveal--left">
+            <div className="kontak-form-wrap reveal reveal--left">
               {submitted ? (
                 <div className="kontak-success" role="status" aria-live="polite">
                   <div className="kontak-success__icon-wrap" aria-hidden="true">
@@ -341,9 +323,9 @@ export default function Kontak({ addToast }: KontakProps) {
                 </div>
               ) : (
                 <form
-                  className="kontak-form neu-raised"
+                  className="kontak-form"
                   onSubmit={handleSubmit}
-                  aria-label="Form brief proyek"
+                  aria-label={lang === 'en' ? 'Project brief form' : 'Form brief proyek'}
                   name="brief-klien"
                   method="POST"
                   data-netlify="true"
@@ -358,29 +340,15 @@ export default function Kontak({ addToast }: KontakProps) {
                     </label>
                   </p>
                   {estimatorBadge && (
-                    <div
-                      className="kontak-estimator-banner art-card__tag-doodle"
-                      style={{
-                        marginBottom: '1.25rem',
-                        padding: '0.6rem 1rem',
-                        borderRadius: '14px',
-                        background: 'var(--primary-softer)',
-                        color: 'var(--primary)',
-                        border: '1.5px stroke var(--primary)',
-                        fontWeight: 600,
-                        fontSize: '0.875rem',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '0.5rem',
-                      }}
-                    >
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <div className="kontak-estimator-banner">
+                      <span className="kontak-estimator-banner__text">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                         </svg>
-                        {lang === 'en' ? 'Loaded from Price Estimator:' : 'Dimuat dari Estimator Harga:'}{' '}
-                        <strong>{estimatorBadge}</strong>
+                        <span>
+                          {lang === 'en' ? 'Loaded from Price Estimator:' : 'Dimuat dari Estimator Harga:'}{' '}
+                          <strong>{estimatorBadge}</strong>
+                        </span>
                       </span>
                     </div>
                   )}
@@ -399,7 +367,7 @@ export default function Kontak({ addToast }: KontakProps) {
                       rel="noopener noreferrer"
                       className="kontak-form__skip"
                     >
-                      {lang === 'en' ? 'WhatsApp Chat' : 'Chat WhatsApp'}
+                      {t.kontak.skipWa}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M5 12h14" />
                         <path d="M13 6l6 6-6 6" />
@@ -452,19 +420,19 @@ export default function Kontak({ addToast }: KontakProps) {
                   </div>
 
                   <div className="form-section">
-                    <div className="form-section__title">1 · Data diri &amp; bisnis</div>
+                    <div className="form-section__title">{t.kontak.section1Title}</div>
                   <div className="form-grid">
                     {/* Nama */}
                     <div className="form-group">
                       <label htmlFor="nama" className="form-label">
-                        Nama <span className="form-required" aria-hidden="true">*</span>
+                        {t.kontak.fieldNama} <span className="form-required" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="nama"
                         name="nama"
                         type="text"
-                        className={`form-input neu-inset${errors.nama ? ' form-input--error' : ''}`}
-                        placeholder="Contoh: Rahmat, Sari"
+                        className={`form-input${errors.nama ? ' form-input--error' : ''}`}
+                        placeholder={t.kontak.fieldNamaPlaceholder}
                         value={form.nama}
                         onChange={handleChange}
                         autoComplete="name"
@@ -479,14 +447,14 @@ export default function Kontak({ addToast }: KontakProps) {
                     {/* Nama Bisnis */}
                     <div className="form-group">
                       <label htmlFor="bisnis" className="form-label">
-                        Nama Bisnis / Brand <span className="form-required" aria-hidden="true">*</span>
+                        {t.kontak.fieldBisnis} <span className="form-required" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="bisnis"
                         name="bisnis"
                         type="text"
-                        className={`form-input neu-inset${errors.bisnis ? ' form-input--error' : ''}`}
-                        placeholder="Contoh: Kedai Kopi Nusantara, Studio Foto"
+                        className={`form-input${errors.bisnis ? ' form-input--error' : ''}`}
+                        placeholder={t.kontak.fieldBisnisPlaceholder}
                         value={form.bisnis}
                         onChange={handleChange}
                        aria-required="true"
@@ -499,14 +467,14 @@ export default function Kontak({ addToast }: KontakProps) {
                     {/* Email */}
                     <div className="form-group">
                       <label htmlFor="email" className="form-label">
-                        Email
+                        {t.kontak.fieldEmail}
                       </label>
                       <input
                         id="email"
                         name="email"
                         type="email"
-                        className={`form-input neu-inset${errors.email ? ' form-input--error' : ''}`}
-                        placeholder="Contoh: nama@email.com"
+                        className={`form-input${errors.email ? ' form-input--error' : ''}`}
+                        placeholder={t.kontak.fieldEmailPlaceholder}
                         value={form.email}
                         onChange={handleChange}
                         autoComplete="email"
@@ -521,14 +489,14 @@ export default function Kontak({ addToast }: KontakProps) {
                     {/* WhatsApp */}
                     <div className="form-group">
                       <label htmlFor="whatsapp" className="form-label">
-                        Nomor WhatsApp
+                        {t.kontak.fieldWhatsapp}
                       </label>
                       <input
                         id="whatsapp"
                         name="whatsapp"
                         type="tel"
-                        className={`form-input neu-inset${errors.whatsapp ? ' form-input--error' : ''}`}
-                        placeholder="Contoh: 08123456789"
+                        className={`form-input${errors.whatsapp ? ' form-input--error' : ''}`}
+                        placeholder={t.kontak.fieldWhatsappPlaceholder}
                         value={form.whatsapp}
                         onChange={handleChange}
                         autoComplete="tel"
@@ -543,14 +511,14 @@ export default function Kontak({ addToast }: KontakProps) {
                     {/* Jenis Usaha */}
                     <div className="form-group form-group--full">
                       <label htmlFor="jenis_usaha" className="form-label">
-                        Jenis Usaha
+                        {t.kontak.fieldJenisUsaha}
                       </label>
                       <input
                         id="jenis_usaha"
                         name="jenis_usaha"
                         type="text"
-                        className="form-input neu-inset"
-                        placeholder="Contoh: Kuliner, Fotografi, Konsultan, Kreator"
+                        className="form-input"
+                        placeholder={t.kontak.fieldJenisUsahaPlaceholder}
                         value={form.jenis_usaha}
                         onChange={handleChange}
                       />
@@ -560,19 +528,38 @@ export default function Kontak({ addToast }: KontakProps) {
                   </div>
 
                   <div className="form-section">
-                    <div className="form-section__title">2 · Detail website</div>
+                    <div className="form-section__title">{t.kontak.section2Title}</div>
                   <div className="form-grid">
-                    {/* Tujuan Website */}
+                    {/* Jenis Proyek */}
+                    <div className="form-group form-group--full">
+                      <label htmlFor="jenis_proyek" className="form-label">
+                        {t.kontak.fieldJenisProyek}
+                      </label>
+                      <select
+                        id="jenis_proyek"
+                        name="jenis_proyek"
+                        className="form-select"
+                        value={form.jenis_proyek}
+                        onChange={handleChange}
+                      >
+                        <option value="">{t.kontak.fieldJenisProyekPlaceholder}</option>
+                        {t.kontak.projectTypes.map((o) => (
+                          <option key={o} value={o}>{o}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* Tujuan Proyek */}
                     <div className="form-group form-group--full">
                       <label htmlFor="tujuan_website" className="form-label">
-                        Tujuan Website <span className="form-required" aria-hidden="true">*</span>
+                        {t.kontak.fieldTujuanWebsite} <span className="form-required" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="tujuan_website"
                         name="tujuan_website"
                         type="text"
-                        className={`form-input neu-inset${errors.tujuan_website ? ' form-input--error' : ''}`}
-                        placeholder="Contoh: Menarik pelanggan baru, meningkatkan kredibilitas, penjualan online"
+                        className={`form-input${errors.tujuan_website ? ' form-input--error' : ''}`}
+                        placeholder={t.kontak.fieldTujuanWebsitePlaceholder}
                         value={form.tujuan_website}
                         onChange={handleChange}
                         aria-required="true"
@@ -582,32 +569,32 @@ export default function Kontak({ addToast }: KontakProps) {
                       {errors.tujuan_website && <span id="tujuan-error" className="form-error" role="alert">{errors.tujuan_website}</span>}
                     </div>
 
-                    {/* Jenis Website */}
+                    {/* Kategori */}
                     <div className="form-group">
-                      <label htmlFor="jenis_website" className="form-label">Jenis Website</label>
+                      <label htmlFor="jenis_website" className="form-label">{t.kontak.fieldJenisWebsite}</label>
                       <select
                         id="jenis_website"
                         name="jenis_website"
-                        className="form-select neu-inset"
+                        className="form-select"
                         value={form.jenis_website}
                         onChange={handleChange}
                       >
-                        <option value="">Pilih jenis website...</option>
-                        {jenisWebsiteOptions.map((o) => (
+                        <option value="">{t.kontak.fieldJenisWebsitePlaceholder}</option>
+                        {t.kontak.websiteTypes.map((o) => (
                           <option key={o} value={o}>{o}</option>
                         ))}
                       </select>
                     </div>
 
-                    {/* Jumlah Halaman */}
+                    {/* Skala */}
                     <div className="form-group">
-                      <label htmlFor="halaman" className="form-label">Jumlah Halaman</label>
+                      <label htmlFor="halaman" className="form-label">{t.kontak.fieldHalaman}</label>
                       <input
                         id="halaman"
                         name="halaman"
                         type="text"
-                        className="form-input neu-inset"
-                        placeholder="Contoh: 1 halaman, 3-5 halaman"
+                        className="form-input"
+                        placeholder={t.kontak.fieldHalamanPlaceholder}
                         value={form.halaman}
                         onChange={handleChange}
                       />
@@ -615,13 +602,13 @@ export default function Kontak({ addToast }: KontakProps) {
 
                     {/* Fitur */}
                     <div className="form-group form-group--full">
-                      <label htmlFor="fitur" className="form-label">Fitur yang Dibutuhkan</label>
+                      <label htmlFor="fitur" className="form-label">{t.kontak.fieldFitur}</label>
                       <input
                         id="fitur"
                         name="fitur"
                         type="text"
-                        className="form-input neu-inset"
-                        placeholder="Contoh: Galeri foto, tombol WA, form kontak, katalog produk"
+                        className="form-input"
+                        placeholder={t.kontak.fieldFiturPlaceholder}
                         value={form.fitur}
                         onChange={handleChange}
                       />
@@ -631,35 +618,36 @@ export default function Kontak({ addToast }: KontakProps) {
                   </div>
 
                   <div className="form-section">
-                    <div className="form-section__title">3 · Timeline &amp; budget</div>
+                    <div className="form-section__title">{t.kontak.section3Title}</div>
                   <div className="form-grid">
-                    {/* Domain Hosting */}
+                    {/* Domain Hosting / Store */}
                     <div className="form-group">
-                      <label htmlFor="punya_domain" className="form-label">Sudah Punya Domain/Hosting?</label>
+                      <label htmlFor="punya_domain" className="form-label">{t.kontak.fieldDomain}</label>
                       <select
                         id="punya_domain"
                         name="punya_domain"
-                        className="form-select neu-inset"
+                        className="form-select"
                         value={form.punya_domain}
                         onChange={handleChange}
                       >
-                        <option value="">Pilih...</option>
-                        <option value="Sudah">Sudah punya keduanya</option>
-                        <option value="Domain saja">Sudah punya domain saja</option>
-                        <option value="Belum">Belum punya</option>
-                        <option value="Tidak tahu">Tidak tahu</option>
+                        <option value="">{lang === 'en' ? 'Select...' : 'Pilih...'}</option>
+                        <option value={t.kontak.domainYes}>{t.kontak.domainYes}</option>
+                        <option value={t.kontak.domainHosting}>{t.kontak.domainHosting}</option>
+                        <option value={t.kontak.domainStore}>{t.kontak.domainStore}</option>
+                        <option value={t.kontak.domainNo}>{t.kontak.domainNo}</option>
+                        <option value={t.kontak.domainUnknown}>{t.kontak.domainUnknown}</option>
                       </select>
                     </div>
 
                     {/* Deadline */}
                     <div className="form-group">
-                      <label htmlFor="deadline" className="form-label">Deadline / Target Selesai</label>
+                      <label htmlFor="deadline" className="form-label">{t.kontak.fieldDeadline}</label>
                       <input
                         id="deadline"
                         name="deadline"
                         type="text"
-                        className="form-input neu-inset"
-                        placeholder="Contoh: 2 minggu, akhir bulan ini"
+                        className="form-input"
+                        placeholder={t.kontak.fieldDeadlinePlaceholder}
                         value={form.deadline}
                         onChange={handleChange}
                       />
@@ -667,16 +655,16 @@ export default function Kontak({ addToast }: KontakProps) {
 
                     {/* Budget */}
                     <div className="form-group form-group--full">
-                      <label htmlFor="budget" className="form-label">Estimasi Budget</label>
+                      <label htmlFor="budget" className="form-label">{t.kontak.fieldBudget}</label>
                       <select
                         id="budget"
                         name="budget"
-                        className="form-select neu-inset"
+                        className="form-select"
                         value={form.budget}
                         onChange={handleChange}
                       >
-                        <option value="">Pilih rentang budget...</option>
-                        {budgetOptions.map((o) => (
+                        <option value="">{t.kontak.fieldBudgetPlaceholder}</option>
+                        {t.kontak.budgets.map((o) => (
                           <option key={o} value={o}>{o}</option>
                         ))}
                       </select>
@@ -684,12 +672,12 @@ export default function Kontak({ addToast }: KontakProps) {
 
                     {/* Pesan Tambahan */}
                     <div className="form-group form-group--full">
-                      <label htmlFor="pesan" className="form-label">Pesan Tambahan</label>
+                      <label htmlFor="pesan" className="form-label">{t.kontak.fieldPesan}</label>
                       <textarea
                         id="pesan"
                         name="pesan"
-                        className="form-textarea neu-inset"
-                        placeholder="Referensi website, fitur khusus, atau catatan lain yang perlu kami ketahui..."
+                        className="form-textarea"
+                        placeholder={t.kontak.fieldPesanPlaceholder}
                         rows={4}
                         value={form.pesan}
                         onChange={handleChange}
@@ -702,7 +690,6 @@ export default function Kontak({ addToast }: KontakProps) {
                     <button
                       type="submit"
                       className="art-card__btn-doodle kontak-form__submit"
-                      style={{ width: '100%', justifyContent: 'center' }}
                       disabled={loading}
                       aria-busy={loading}
                     >
@@ -744,7 +731,9 @@ export default function Kontak({ addToast }: KontakProps) {
                       company.whatsapp +
                       '?text=' +
                       encodeURIComponent(
-                        'Halo IDKA Solutions, saya ingin konsultasi website.',
+                        lang === 'en'
+                          ? 'Hello IDKA Solutions, I would like to consult about a website or mobile app.'
+                          : 'Halo IDKA Solutions, saya ingin konsultasi website atau aplikasi mobile.',
                       )
                     }
                     target="_blank"
@@ -758,9 +747,9 @@ export default function Kontak({ addToast }: KontakProps) {
                         <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.116 1.529 5.843L.057 23.143a.75.75 0 00.917.916l5.356-1.461A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-1.91 0-3.694-.523-5.22-1.432l-.374-.222-3.88 1.058 1.087-3.797-.243-.387A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
                       </svg>
                     </div>
-                    <div>
+                    <div className="kontak-channel__body">
                       <div className="kontak-channel__label">WhatsApp</div>
-                      <div className="kontak-channel__value">Konsultasi langsung</div>
+                      <div className="kontak-channel__value">{lang === 'en' ? 'Direct consultation' : 'Konsultasi langsung'}</div>
                     </div>
                     <svg className="kontak-channel__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <polyline points="9 18 15 12 9 6" />
@@ -781,7 +770,7 @@ export default function Kontak({ addToast }: KontakProps) {
                         <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
                       </svg>
                     </div>
-                    <div>
+                    <div className="kontak-channel__body">
                       <div className="kontak-channel__label">Instagram</div>
                       <div className="kontak-channel__value">{company.instagram}</div>
                     </div>
@@ -801,7 +790,7 @@ export default function Kontak({ addToast }: KontakProps) {
                         <polyline points="22,6 12,13 2,6"/>
                       </svg>
                     </div>
-                    <div>
+                    <div className="kontak-channel__body">
                       <div className="kontak-channel__label">Email</div>
                       <div className="kontak-channel__value">{company.email}</div>
                     </div>
@@ -821,14 +810,14 @@ export default function Kontak({ addToast }: KontakProps) {
                   </svg>
                 </div>
                 <div>
-                  <div className="kontak-response__title">Waktu Respons</div>
-                  <div className="kontak-response__desc">1-3 jam pada jam kerja (Senin-Sabtu, 08.00-20.00 WIB)</div>
+                  <div className="kontak-response__title">{lang === 'en' ? 'Response Time' : 'Waktu Respons'}</div>
+                  <div className="kontak-response__desc">{lang === 'en' ? '1–3 hours on working days (Mon–Sat, 08.00–20.00 WIB)' : '1-3 jam pada jam kerja (Senin-Sabtu, 08.00-20.00 WIB)'}</div>
                 </div>
               </div>
 
               {/* Payment Info */}
               <div className="kontak-payment">
-                <h3 className="kontak-payment__title">Sistem Pembayaran</h3>
+                <h3 className="kontak-payment__title">{lang === 'en' ? 'Payment System' : 'Sistem Pembayaran'}</h3>
                 <div className="kontak-payment__items">
                   <div className="kontak-payment__item">
                     <span className="kontak-payment__bullet" aria-hidden="true">
@@ -836,7 +825,7 @@ export default function Kontak({ addToast }: KontakProps) {
                         <polyline points="20 6 9 17 4 12"/>
                       </svg>
                     </span>
-                    <span>DP 50% sebelum pengerjaan dimulai</span>
+                    <span>{lang === 'en' ? '50% deposit before work starts' : 'DP 50% sebelum pengerjaan dimulai'}</span>
                   </div>
                   <div className="kontak-payment__item">
                     <span className="kontak-payment__bullet" aria-hidden="true">
@@ -844,7 +833,7 @@ export default function Kontak({ addToast }: KontakProps) {
                         <polyline points="20 6 9 17 4 12"/>
                       </svg>
                     </span>
-                    <span>Pelunasan 50% sebelum rilis / go-live</span>
+                    <span>{lang === 'en' ? '50% balance before launch / go-live' : 'Pelunasan 50% sebelum rilis / go-live'}</span>
                   </div>
                   <div className="kontak-payment__item">
                     <span className="kontak-payment__bullet" aria-hidden="true">
@@ -852,7 +841,7 @@ export default function Kontak({ addToast }: KontakProps) {
                         <polyline points="20 6 9 17 4 12"/>
                       </svg>
                     </span>
-                    <span>Transfer bank / QRIS / e-wallet</span>
+                    <span>{lang === 'en' ? 'Bank transfer / QRIS / e-wallet' : 'Transfer bank / QRIS / e-wallet'}</span>
                   </div>
                 </div>
               </div>

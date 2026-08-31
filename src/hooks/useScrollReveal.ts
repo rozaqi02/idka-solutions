@@ -33,9 +33,22 @@ export function useScrollReveal(options: Options = {}) {
 
     const isMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches
 
-    document.querySelectorAll<HTMLElement>('main section:not([data-hero-enter])').forEach((section, index) => {
+    document.querySelectorAll<HTMLElement>('main section:not([data-hero-enter]), footer').forEach((section, index) => {
       section.classList.add('section-reveal', `section-reveal--${index % 4}`)
     })
+
+    document
+      .querySelectorAll<HTMLElement>(
+        '.artistic-grid, .porto-grid, .packages-grid, .artistic-packages-grid, .process-list, .faq-list, .kontak-info, .portfolio-preview-grid',
+      )
+      .forEach((grid) => {
+        Array.from(grid.children).forEach((child, i) => {
+          const node = child as HTMLElement
+          if (!node.style.getPropertyValue('--stagger')) {
+            node.style.setProperty('--stagger', `${Math.min(i, 8) * 70}ms`)
+          }
+        })
+      })
 
     const observer = new IntersectionObserver(
       (entries) => {

@@ -1,0 +1,414 @@
+/* ===== MOTION LAYER — enhances the art-canvas system, does not replace it ===== */
+
+:root {
+  --motion-rise: 22px;
+  --motion-rise-sm: 14px;
+  --motion-section: 0.8s var(--ease-out);
+  --motion-item: 0.68s var(--ease-out);
+}
+
+::selection {
+  background: rgba(94, 23, 235, 0.22);
+  color: #1e1b4b;
+}
+
+h1, h2, .artistic-title, .apple-hero__title, .section-title {
+  text-wrap: balance;
+}
+
+.apple-hero__subtitle,
+.section-subtitle,
+.artistic-subtitle {
+  text-wrap: pretty;
+}
+
+h1[id],
+h2[id],
+h3[id],
+section[id],
+.art-card[id],
+[id^='produk-'],
+[id^='faq-'],
+[id^='website-'],
+[id^='aplikasi-'] {
+  scroll-margin-top: calc(var(--navbar-height, 76px) + 18px);
+}
+
+.layanan-card--highlight {
+  animation: hashGlow 1.8s var(--ease-out);
+}
+
+@keyframes hashGlow {
+  0% { box-shadow: 6px 6px 0 #1e1b4b; }
+  35% { box-shadow: 10px 10px 0 #5e17eb; }
+  100% { box-shadow: 6px 6px 0 #1e1b4b; }
+}
+
+/* 1–2. Calmer section + card entrances */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-rise), 0);
+  transition:
+    opacity var(--motion-item) var(--stagger, 0ms),
+    transform 0.78s var(--ease-out) var(--stagger, 0ms);
+}
+
+.reveal--delay-1 { --stagger: 70ms; }
+.reveal--delay-2 { --stagger: 140ms; }
+.reveal--delay-3 { --stagger: 210ms; }
+.reveal--delay-4 { --stagger: 280ms; }
+.reveal--delay-5 { --stagger: 350ms; }
+
+.reveal--delay-1,
+.reveal--delay-2,
+.reveal--delay-3,
+.reveal--delay-4,
+.reveal--delay-5 {
+  transition-delay: var(--stagger, 0ms);
+}
+
+.reveal--left {
+  opacity: 0;
+  transform: translate3d(-18px, 10px, 0);
+  transition:
+    opacity var(--motion-item) var(--stagger, 0ms),
+    transform 0.78s var(--ease-out) var(--stagger, 0ms);
+}
+
+.reveal--right {
+  opacity: 0;
+  transform: translate3d(18px, 10px, 0);
+  transition:
+    opacity var(--motion-item) var(--stagger, 0ms),
+    transform 0.78s var(--ease-out) var(--stagger, 0ms);
+}
+
+.reveal--scale {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.985);
+  transition:
+    opacity 0.62s var(--ease-out) var(--stagger, 0ms),
+    transform 0.72s var(--ease-out) var(--stagger, 0ms);
+}
+
+.reveal--visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.section-reveal,
+.section-reveal--1,
+.section-reveal--2,
+.section-reveal--3 {
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.55s var(--ease-out);
+}
+
+.section-reveal.reveal--visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 13. Page enter — opacity only so the document stays the sole scrollport */
+.page-enter {
+  animation: pageEnter 0.32s var(--ease-out) both;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 19. Scribble underlines draw in ~1s, not 15s */
+.scribble-underline-svg path,
+.scribble-underline-svg .scribble-path,
+.scribble-underline-svg .scribble-path-sub {
+  animation-duration: 0.9s !important;
+}
+
+.reveal--visible .scribble-underline-svg path,
+.section-reveal.reveal--visible .scribble-underline-svg path,
+[data-hero-enter] .scribble-underline-svg path,
+.apple-hero .scribble-underline-svg path,
+.artistic-hero .scribble-underline-svg path {
+  animation-duration: 0.9s !important;
+}
+
+/* 15. Doodle press on interactive cards/buttons */
+@media (hover: hover) and (pointer: fine) {
+  .art-card__btn-doodle:active,
+  .localnav__cta-btn:active,
+  .porto-filter-btn:active {
+    transform: translate(2px, 2px) !important;
+    box-shadow: 1px 1px 0 #1e1b4b !important;
+  }
+}
+
+@media (hover: none) {
+  .art-card__btn-doodle:active,
+  .localnav__cta-btn:active,
+  .porto-filter-btn:active,
+  .kontak-channel:active {
+    transform: scale(0.98);
+  }
+}
+
+/* 16. Art-canvas scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fbf9f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4b5e0;
+  border-radius: 999px;
+  border: 2px solid #fbf9f4;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5e17eb;
+}
+
+/* 3. Reading progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 10002;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress__bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #5e17eb 0%, #7c3aed 55%, #d97706 100%);
+  box-shadow: 0 0 8px rgba(94, 23, 235, 0.35);
+  will-change: transform;
+}
+
+/* 18. Toast doodle */
+.toast {
+  animation: toastIn 0.42s var(--ease-out) both;
+  border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate3d(12px, 10px, 0) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Page loader — ink dots */
+.page-loader__dot {
+  border-radius: 255px 8px 225px 8px / 8px 225px 8px 255px;
+}
+
+/* 8 + 19. Image fade + ken burns */
+.porto-img-skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #efe8ff 0%, #fbf9f4 45%, #efe8ff 100%);
+  background-size: 200% 100%;
+  animation: portoShimmer 1.15s ease-in-out infinite;
+}
+
+@keyframes portoShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.porto-card__screenshot {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.55s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.porto-card__screenshot--loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .porto-card:hover .porto-card__screenshot--loaded,
+  .portfolio-preview-card:hover .portfolio-preview-card__screenshot--ready {
+    transform: scale(1.045);
+    transition-duration: 0.7s;
+  }
+}
+
+/* 17. Portfolio filter chips */
+.porto-filter-btn {
+  transition: background 0.22s var(--ease-out), color 0.22s, box-shadow 0.22s, transform 0.22s;
+}
+
+.porto-filter-btn--active {
+  transform: translate(-1px, -1px);
+}
+
+/* 11. Mobile nav stagger */
+.localnav-sidebar--open .localnav-sidebar__link {
+  animation: navLinkIn 0.48s var(--ease-out) both;
+  animation-delay: calc(70ms + var(--i, 0) * 45ms);
+}
+
+@keyframes navLinkIn {
+  from { opacity: 0; transform: translate3d(16px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+.localnav-sidebar--open .localnav-sidebar__footer {
+  animation: navLinkIn 0.5s var(--ease-out) 0.32s both;
+}
+
+/* 12. Footer links */
+.footer-canvas.reveal--visible .footer__grid > * {
+  animation: footerRise 0.7s var(--ease-out) both;
+}
+
+.footer-canvas.reveal--visible .footer__grid > *:nth-child(2) { animation-delay: 80ms; }
+.footer-canvas.reveal--visible .footer__grid > *:nth-child(3) { animation-delay: 140ms; }
+.footer-canvas.reveal--visible .footer__grid > *:nth-child(4) { animation-delay: 200ms; }
+
+@keyframes footerRise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+.footer__link {
+  position: relative;
+}
+
+.footer__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: #5e17eb;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease-out);
+  border-radius: 2px;
+}
+
+.footer__link:hover::after,
+.footer__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* 14. Contact form focus-within */
+.kontak-form .form-section {
+  border-radius: 18px;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.kontak-form .form-section:focus-within {
+  background: rgba(94, 23, 235, 0.045);
+  box-shadow: inset 3px 0 0 #5e17eb;
+}
+
+@media (max-width: 640px) {
+  .kontak-progress {
+    position: sticky;
+    top: calc(var(--navbar-height, 56px) + 8px);
+    z-index: 6;
+    background: #fbf9f4;
+  }
+}
+
+/* 4. Navbar hide / compact */
+.localnav {
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* 9. Count-up tabular nums */
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile: shorter travel, still calm */
+@media (max-width: 768px) {
+  :root {
+    --motion-rise: 14px;
+  }
+
+  .reveal,
+  .reveal--left,
+  .reveal--right,
+  .reveal--scale {
+    transform: translate3d(0, 12px, 0);
+    transition-duration: 0.5s, 0.58s;
+  }
+
+  .section-reveal,
+  .section-reveal--1,
+  .section-reveal--2,
+  .section-reveal--3 {
+    transform: none;
+    transition-duration: 0.45s;
+  }
+
+  .reveal--delay-1 { --stagger: 40ms; }
+  .reveal--delay-2 { --stagger: 80ms; }
+  .reveal--delay-3 { --stagger: 120ms; }
+  .reveal--delay-4 { --stagger: 160ms; }
+  .reveal--delay-5 { --stagger: 200ms; }
+
+  .page-enter {
+    animation-duration: 0.28s;
+  }
+
+  .footer-canvas.reveal--visible .footer__grid > * {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal--left,
+  .reveal--right,
+  .reveal--scale,
+  .section-reveal,
+  .section-reveal--1,
+  .section-reveal--2,
+  .section-reveal--3,
+  .page-enter,
+  .porto-card.reveal--visible,
+  .localnav-sidebar--open .localnav-sidebar__link,
+  .localnav-sidebar--open .localnav-sidebar__footer,
+  .footer-canvas.reveal--visible .footer__grid > *,
+  .toast,
+  .porto-img-skeleton,
+  .porto-card__screenshot,
+  .wa-btn::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .scroll-progress__bar {
+    transition: none;
+  }
+
+  .localnav {
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+}

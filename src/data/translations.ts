@@ -88,6 +88,9 @@ type Translations = {
     svc4Badge: string
     svc4Title: string
     svc4Desc: string
+    svc5Badge: string
+    svc5Title: string
+    svc5Desc: string
 
     // Why us section
     whySectionTag: string
@@ -356,6 +359,8 @@ type Translations = {
     fieldBisnisPlaceholder: string
     fieldJenisUsaha: string
     fieldJenisUsahaPlaceholder: string
+    fieldJenisProyek: string
+    fieldJenisProyekPlaceholder: string
     fieldTujuanWebsite: string
     fieldTujuanWebsitePlaceholder: string
     fieldJenisWebsite: string
@@ -371,12 +376,20 @@ type Translations = {
     fieldBudgetPlaceholder: string
     fieldPesan: string
     fieldPesanPlaceholder: string
+    section1Title: string
+    section2Title: string
+    section3Title: string
+    skipWa: string
 
     // Domain options
     domainYes: string
+    domainHosting: string
+    domainStore: string
     domainNo: string
+    domainUnknown: string
 
-    // Website type options
+    // Project / website type options
+    projectTypes: string[]
     websiteTypes: string[]
 
     // Budget options
@@ -483,16 +496,16 @@ const en: Translations = {
     valueTrustLabel: 'Trusted & secure',
     valueTrustDetail: 'Active SSL and professional appearance build trust.',
     valueGrowthLabel: 'Ready to scale',
-    valueGrowthDetail: 'Website structure designed for easy expansion.',
-    valueMobileLabel: 'Mobile-friendly',
-    valueMobileDetail: 'Displays perfectly on phones, tablets, and desktops.',
+    valueGrowthDetail: 'Website and app structure designed for easy expansion.',
+    valueMobileLabel: 'Web & mobile app',
+    valueMobileDetail: 'Websites that work on every screen, plus native-feeling Android & iOS apps.',
     valueFastLabel: 'Fast go-live',
-    valueFastDetail: 'Brief → development → revision → your website online.',
-    valueAriaLabel: 'IDKA website advantages',
+    valueFastDetail: 'Brief → development → revision → website or app live.',
+    valueAriaLabel: 'IDKA website and mobile app advantages',
 
     servicesSectionTag: 'Core Services',
-    servicesSectionTitle: '4 Impactful Digital Solutions for Your Business',
-    servicesSectionSubtitle: 'From business profiles, online stores, custom systems, to routine maintenance — all delivered with premium digital studio standards.',
+    servicesSectionTitle: 'Website & Mobile App Solutions for Your Business',
+    servicesSectionSubtitle: 'From business websites and online stores to custom Android & iOS apps and ongoing care — delivered to premium studio standards.',
     servicesViewDetail: 'View Detail',
 
     svc1Badge: 'Profile & Branding',
@@ -507,6 +520,9 @@ const en: Translations = {
     svc4Badge: 'Care+ 24/7',
     svc4Title: 'Performance & Security Maintained 24/7',
     svc4Desc: 'Regular backups, system updates, active SSL, uptime monitoring, and technical support when issues arise.',
+    svc5Badge: 'Android & iOS',
+    svc5Title: 'Custom Mobile App Development',
+    svc5Desc: 'Android & iOS apps with Flutter or React Native — for operations, POS, catalogs, CRM, or a startup MVP.',
 
     whySectionTag: 'IDKA Advantage',
     whySectionTitle: 'Why Businesses Choose IDKA Solutions?',
@@ -522,11 +538,11 @@ const en: Translations = {
     why3Desc: 'Message button and contact form integration directly connected to your active business WhatsApp.',
     why4Badge: 'Warranty & SSL',
     why4Title: 'Fast Performance & Security 24/7',
-    why4Desc: 'Active SSL certificate, high load speed, and maintenance warranty support so your website is always running.',
+    why4Desc: 'Active SSL, solid performance, and maintenance support so your website and mobile app stay running.',
 
     processSectionTag: 'Workflow Art',
-    processSectionTitle: '3 Steps to Live Website',
-    processSectionSubtitle: 'A simple, transparent process from consultation to go-live.',
+    processSectionTitle: '3 Steps to a Live Website or App',
+    processSectionSubtitle: 'A simple, transparent process from consultation to launch.',
     step1Label: 'Step 01',
     step1Title: 'Tell Us Your Needs',
     step1Desc: 'Free consultation via WhatsApp or form. We map out goals, features, and your business budget.',
@@ -534,8 +550,8 @@ const en: Translations = {
     step2Title: 'We Build It',
     step2Desc: 'Design, development, and revisions per package. You review progress on staging before go-live.',
     step3Label: 'Step 03',
-    step3Title: 'Website Live',
-    step3Desc: 'Domain active, SSL installed, and website online — ready to bring in new customers.',
+    step3Title: 'Website or App Live',
+    step3Desc: 'Website online or app ready to install — ready to bring in new customers.',
 
     portfolioSectionTag: 'Best Work',
     portfolioSectionTitle: 'Works That Have Gone Live',
@@ -555,8 +571,8 @@ const en: Translations = {
     pricingChoose: 'Choose Package',
 
     ctaSectionTag: 'Free Consultation',
-    ctaSectionTitle: 'Ready to Start Your Business Website?',
-    ctaSectionSubtitle: 'Free initial discussion with no commitment. IDKA Solutions team is ready to help design the right website for your business.',
+    ctaSectionTitle: 'Ready to Start Your Website or Mobile App?',
+    ctaSectionSubtitle: 'Free initial discussion with no commitment. IDKA Solutions is ready to help design the right website or mobile app for your business.',
     ctaWhatsApp: 'Chat WhatsApp',
     ctaBrief: 'Fill Project Brief',
     ctaProof: 'Free consultation · No commitment · Structured project brief',
@@ -595,8 +611,8 @@ const en: Translations = {
     svc_maintenance_desc: 'Routine maintenance, Google PageSpeed 90+ performance monitoring, regular backups, and system updates.',
 
     processSectionTag: 'Workflow Art',
-    processSectionTitle: '3 Steps to Live Website',
-    processSectionSubtitle: 'A simple, transparent process from consultation to go-live.',
+    processSectionTitle: '3 Steps to a Live Website or App',
+    processSectionSubtitle: 'A simple, transparent process from consultation to launch.',
     step1Label: 'Step 01',
     step1Title: 'Tell Us Your Needs',
     step1Desc: 'Free consultation via WhatsApp or form. We map out goals, features, and budget.',
@@ -604,12 +620,12 @@ const en: Translations = {
     step2Title: 'We Build It',
     step2Desc: 'Design, development, and revisions per package. You review progress on staging.',
     step3Label: 'Step 03',
-    step3Title: 'Website Live',
-    step3Desc: 'Domain active, SSL installed, website online and ready for business.',
+    step3Title: 'Website or App Live',
+    step3Desc: 'Website online or app ready to publish — ready for business.',
 
-    packagesSectionTag: 'Website Packages',
-    packagesSectionTitle: 'Transparent Website Development Pricing',
-    packagesSectionSubtitle: 'One-time payment for website creation (no monthly subscription). Scope and revisions agreed upfront.',
+    packagesSectionTag: 'Website & App Packages',
+    packagesSectionTitle: 'Transparent Website & Mobile App Pricing',
+    packagesSectionSubtitle: 'One-time payment (no monthly subscription). Scope and revisions agreed upfront — for websites and mobile apps.',
     packagesMostChosen: 'Most Chosen',
     packagesChoose: 'Choose Package',
     packagesCustomNote: '',
@@ -623,13 +639,13 @@ const en: Translations = {
 
     maintenanceSectionTag: 'After Go-Live',
     maintenanceSectionTitle: 'Optional Maintenance',
-    maintenanceSectionSubtitle: 'Keep your website stable after launch. Can be taken separately from the website creation package.',
+    maintenanceSectionSubtitle: 'Keep your website or app stable after launch. Can be taken separately from the build package.',
     maintenanceConsult: 'Consult Package',
 
     faqSectionTag: 'Quick Answers',
     faqSectionTitle: 'Frequently Asked Questions',
     faqStillQuestion: 'Still Have Questions?',
-    faqStillDesc: 'Our team is ready to discuss website ideas and provide the best solution for your business.',
+    faqStillDesc: 'Our team is ready to discuss website or mobile app ideas and provide the best solution for your business.',
     faqBrief: 'Fill Project Brief',
     faqChat: 'Chat WhatsApp',
 
@@ -814,11 +830,11 @@ const en: Translations = {
   kontak: {
     heroEyebrow: 'Contact IDKA Solutions',
     heroTitle: 'Ready to Build',
-    heroTitleAccent: 'Your Website?',
-    heroSubtitle: 'Fill out the form below to get a tailored project proposal. The first consultation is always free.',
+    heroTitleAccent: 'Your Website or App?',
+    heroSubtitle: 'Fill out the form below for a website or mobile app proposal. The first consultation is always free.',
 
     step1Label: 'Personal info',
-    step2Label: 'Web details',
+    step2Label: 'Project details',
     step3Label: 'Timeline',
 
     fieldNama: 'Full Name',
@@ -831,24 +847,39 @@ const en: Translations = {
     fieldBisnisPlaceholder: 'Your business or brand name',
     fieldJenisUsaha: 'Business Type',
     fieldJenisUsahaPlaceholder: 'e.g. Culinary, Fashion, Service, etc.',
-    fieldTujuanWebsite: 'Website Goal',
-    fieldTujuanWebsitePlaceholder: 'e.g. Attract more customers, increase brand credibility, facilitate online orders, etc.',
-    fieldJenisWebsite: 'Website Type',
-    fieldJenisWebsitePlaceholder: 'Select website type',
-    fieldHalaman: 'Estimated Pages',
-    fieldHalamanPlaceholder: 'e.g. Home, About, Services, Contact',
+    fieldJenisProyek: 'Project Type',
+    fieldJenisProyekPlaceholder: 'Select project type',
+    fieldTujuanWebsite: 'Project Goal',
+    fieldTujuanWebsitePlaceholder: 'e.g. Attract more customers, a POS app, an MVP, online orders, etc.',
+    fieldJenisWebsite: 'Category',
+    fieldJenisWebsitePlaceholder: 'Select a category',
+    fieldHalaman: 'Project Scale',
+    fieldHalamanPlaceholder: 'e.g. 5 website pages, or 8 app screens',
     fieldFitur: 'Required Features',
-    fieldFiturPlaceholder: 'e.g. WhatsApp button, product gallery, contact form, Google Maps, etc.',
-    fieldDomain: 'Already have a domain?',
+    fieldFiturPlaceholder: 'e.g. WhatsApp button, catalog, login, push notification, Google Maps, etc.',
+    fieldDomain: 'Already have a domain, hosting, or store account?',
     fieldDeadline: 'Target Deadline',
-    fieldDeadlinePlaceholder: 'e.g. end of August 2025',
+    fieldDeadlinePlaceholder: 'e.g. 2 weeks, end of this month',
     fieldBudget: 'Budget Range',
     fieldBudgetPlaceholder: 'Select budget range',
     fieldPesan: 'Additional Message',
-    fieldPesanPlaceholder: 'Anything else you want to tell us?',
+    fieldPesanPlaceholder: 'Reference sites or apps, special features, or anything else we should know.',
+    section1Title: '1 · Personal & business details',
+    section2Title: '2 · Project details',
+    section3Title: '3 · Timeline & budget',
+    skipWa: 'WhatsApp Chat',
 
-    domainYes: 'Yes, already have',
+    domainYes: 'Yes, already have both',
+    domainHosting: 'Domain / hosting only',
+    domainStore: 'Play Store / App Store account',
     domainNo: 'Not yet / need help',
+    domainUnknown: 'Not sure',
+
+    projectTypes: [
+      'Website',
+      'Mobile App (Android/iOS)',
+      'Website + Mobile App',
+    ],
 
     websiteTypes: [
       'Landing Page',
@@ -859,6 +890,13 @@ const en: Translations = {
       'Product Catalog Website',
       'Personal Brand Website',
       'Event Website',
+      'Android App',
+      'iOS App',
+      'Android & iOS App (Flutter / React Native)',
+      'POS / Cashier App',
+      'Catalog / Ordering App',
+      'CRM / Internal App',
+      'Startup MVP App',
       'Other',
     ],
 
@@ -888,16 +926,16 @@ const en: Translations = {
     waCtaTagline: 'Mon–Sat, 08.00–20.00 WIB',
 
     stepDataDiri: 'Personal info',
-    stepDetailWeb: 'Web details',
+    stepDetailWeb: 'Project details',
     stepTimeline: 'Timeline',
   },
 
   wa: {
-    heroConsult: 'Hello IDKA Solutions, I would like a free website consultation (from homepage).',
-    ctaConsult: 'Hello IDKA Solutions, I would like to ask about a business website.',
-    serviceConsult: 'Hello IDKA Solutions, I would like to ask about website services.',
-    navbar: 'Hello IDKA Solutions, I would like a website consultation.',
-    kontakDirect: 'Hello IDKA Solutions, I would like to consult about website services directly.',
+    heroConsult: 'Hello IDKA Solutions, I would like a free consultation for a website or mobile app (from homepage).',
+    ctaConsult: 'Hello IDKA Solutions, I would like to ask about a business website or mobile app.',
+    serviceConsult: 'Hello IDKA Solutions, I would like to ask about website and mobile app services.',
+    navbar: 'Hello IDKA Solutions, I would like a website or mobile app consultation.',
+    kontakDirect: 'Hello IDKA Solutions, I would like to consult about a website or mobile app directly.',
   },
 
   misc: {
@@ -966,16 +1004,16 @@ const id: Translations = {
     valueTrustLabel: 'Terpercaya & aman',
     valueTrustDetail: 'SSL aktif dan tampilan profesional bangun kepercayaan.',
     valueGrowthLabel: 'Siap tumbuh',
-    valueGrowthDetail: 'Struktur website dirancang agar mudah dikembangkan.',
-    valueMobileLabel: 'Mobile-friendly',
-    valueMobileDetail: 'Tampil sempurna di HP, tablet, dan desktop.',
+    valueGrowthDetail: 'Struktur website dan aplikasi dirancang agar mudah dikembangkan.',
+    valueMobileLabel: 'Web & aplikasi mobile',
+    valueMobileDetail: 'Website yang rapi di setiap layar, plus aplikasi Android & iOS yang nyaman dipakai.',
     valueFastLabel: 'Go-live cepat',
-    valueFastDetail: 'Brief → pengerjaan → revisi → website Anda online.',
-    valueAriaLabel: 'Keunggulan website IDKA',
+    valueFastDetail: 'Brief → pengerjaan → revisi → website atau aplikasi siap dipakai.',
+    valueAriaLabel: 'Keunggulan website dan aplikasi mobile IDKA',
 
     servicesSectionTag: 'Layanan Utama',
-    servicesSectionTitle: '4 Solusi Digital Berdampak untuk Bisnis Anda',
-    servicesSectionSubtitle: 'Dari profil usaha, toko online, sistem kustom, hingga perawatan rutin — semua dikerjakan dengan standar studio digital premium.',
+    servicesSectionTitle: 'Solusi Website & Aplikasi Mobile untuk Bisnis Anda',
+    servicesSectionSubtitle: 'Dari website bisnis dan toko online hingga aplikasi Android & iOS kustom plus perawatan rutin — dikerjakan dengan standar studio digital.',
     servicesViewDetail: 'Lihat Detail',
 
     svc1Badge: 'Profil & Branding',
@@ -990,6 +1028,9 @@ const id: Translations = {
     svc4Badge: 'Care+ 24/7',
     svc4Title: 'Performa & Keamanan Terjaga 24/7',
     svc4Desc: 'Backup berkala, pembaruan sistem, SSL aktif, monitoring uptime, dan bantuan teknis saat ada kendala.',
+    svc5Badge: 'Android & iOS',
+    svc5Title: 'Pengembangan Aplikasi Mobile',
+    svc5Desc: 'Aplikasi Android & iOS dengan Flutter atau React Native — untuk operasional, kasir/POS, katalog, CRM, atau MVP startup.',
 
     whySectionTag: 'Keunggulan IDKA',
     whySectionTitle: 'Kenapa Bisnis Memilih IDKA Solutions?',
@@ -1005,11 +1046,11 @@ const id: Translations = {
     why3Desc: 'Integrasi tombol pesan dan form kontak langsung terhubung ke WhatsApp aktif bisnis Anda tanpa ribet.',
     why4Badge: 'Garansi & SSL',
     why4Title: 'Performa Cepat & Keamanan 24/7',
-    why4Desc: 'Sertifikat SSL aktif, kecepatan muat tinggi, dan dukungan garansi pemeliharaan agar website selalu beroperasi.',
+    why4Desc: 'Sertifikat SSL aktif, performa solid, dan dukungan pemeliharaan agar website dan aplikasi mobile tetap berjalan.',
 
     processSectionTag: 'Workflow Art',
-    processSectionTitle: '3 Langkah ke Website Live',
-    processSectionSubtitle: 'Alur sederhana dan transparan dari konsultasi hingga go-live.',
+    processSectionTitle: '3 Langkah ke Website atau App Live',
+    processSectionSubtitle: 'Alur sederhana dan transparan dari konsultasi hingga rilis.',
     step1Label: 'Langkah 01',
     step1Title: 'Ceritakan Kebutuhan',
     step1Desc: 'Konsultasi gratis via WhatsApp atau form. Kami petakan tujuan, fitur, dan anggaran bisnis Anda.',
@@ -1017,8 +1058,8 @@ const id: Translations = {
     step2Title: 'Kami Kerjakan',
     step2Desc: 'Desain, development, dan revisi sesuai paket. Anda review progres di staging sebelum go-live.',
     step3Label: 'Langkah 03',
-    step3Title: 'Website Live',
-    step3Desc: 'Domain aktif, SSL terpasang, dan website online — siap mendatangkan pelanggan baru.',
+    step3Title: 'Website atau App Live',
+    step3Desc: 'Website online atau aplikasi siap diunduh — siap mendatangkan pelanggan baru.',
 
     portfolioSectionTag: 'Karya Terbaik',
     portfolioSectionTitle: 'Hasil Karya yang Telah Go-Live',
@@ -1038,8 +1079,8 @@ const id: Translations = {
     pricingChoose: 'Pilih Paket',
 
     ctaSectionTag: 'Konsultasi Gratis',
-    ctaSectionTitle: 'Siap Memulai Website Bisnis Anda?',
-    ctaSectionSubtitle: 'Diskusi awal gratis dan tanpa komitmen. Tim IDKA Solutions siap membantu merancang website yang tepat untuk bisnis Anda.',
+    ctaSectionTitle: 'Siap Mulai Website atau Aplikasi Bisnis Anda?',
+    ctaSectionSubtitle: 'Diskusi awal gratis dan tanpa komitmen. Tim IDKA Solutions siap membantu merancang website atau aplikasi mobile yang tepat untuk bisnis Anda.',
     ctaWhatsApp: 'Chat WhatsApp',
     ctaBrief: 'Isi Brief Proyek',
     ctaProof: 'Konsultasi gratis · Tanpa komitmen · Brief proyek terarah',
@@ -1078,8 +1119,8 @@ const id: Translations = {
     svc_maintenance_desc: 'Layanan pemeliharaan rutin, monitoring performa Google PageSpeed 90+, backup berkala, dan pembaruan sistem.',
 
     processSectionTag: 'Workflow Art',
-    processSectionTitle: '3 Langkah ke Website Live',
-    processSectionSubtitle: 'Alur sederhana dan transparan dari konsultasi hingga go-live.',
+    processSectionTitle: '3 Langkah ke Website atau App Live',
+    processSectionSubtitle: 'Alur sederhana dan transparan dari konsultasi hingga rilis.',
     step1Label: 'Langkah 01',
     step1Title: 'Ceritakan Kebutuhan',
     step1Desc: 'Konsultasi gratis via WhatsApp atau form. Kami petakan tujuan, fitur, dan anggaran.',
@@ -1087,12 +1128,12 @@ const id: Translations = {
     step2Title: 'Kami Kerjakan',
     step2Desc: 'Desain, development, dan revisi sesuai paket. Anda review progres di staging.',
     step3Label: 'Langkah 03',
-    step3Title: 'Website Live',
-    step3Desc: 'Domain aktif, SSL terpasang, website online dan siap dipakai bisnis.',
+    step3Title: 'Website atau App Live',
+    step3Desc: 'Website online atau aplikasi siap dipublikasikan — siap dipakai bisnis.',
 
-    packagesSectionTag: 'Paket Pembuatan Website',
-    packagesSectionTitle: 'Harga Pembuatan Website Transparan',
-    packagesSectionSubtitle: 'Harga pembuatan website sekali bayar (bukan langganan bulanan). Scope dan revisi disepakati di awal.',
+    packagesSectionTag: 'Paket Website & Aplikasi',
+    packagesSectionTitle: 'Harga Website & Aplikasi Mobile Transparan',
+    packagesSectionSubtitle: 'Harga sekali bayar (bukan langganan bulanan). Scope dan revisi disepakati di awal — untuk website dan aplikasi mobile.',
     packagesMostChosen: 'Paling Dipilih',
     packagesChoose: 'Pilih Paket',
     packagesCustomNote: '',
@@ -1106,13 +1147,13 @@ const id: Translations = {
 
     maintenanceSectionTag: 'After Go-Live',
     maintenanceSectionTitle: 'Maintenance Opsional',
-    maintenanceSectionSubtitle: 'Jaga website tetap stabil setelah live. Bisa diambil terpisah dari paket pembuatan website.',
+    maintenanceSectionSubtitle: 'Jaga website atau aplikasi tetap stabil setelah rilis. Bisa diambil terpisah dari paket pembuatan.',
     maintenanceConsult: 'Konsultasi Paket',
 
     faqSectionTag: 'Jawaban Cepat',
     faqSectionTitle: 'Pertanyaan yang Sering Diajukan',
     faqStillQuestion: 'Masih Ada Pertanyaan?',
-    faqStillDesc: 'Tim kami siap mendiskusikan ide website dan memberikan solusi terbaik untuk bisnis Anda.',
+    faqStillDesc: 'Tim kami siap mendiskusikan ide website atau aplikasi mobile dan memberikan solusi terbaik untuk bisnis Anda.',
     faqBrief: 'Isi Brief Proyek',
     faqChat: 'Chat WhatsApp',
 
@@ -1297,11 +1338,11 @@ const id: Translations = {
   kontak: {
     heroEyebrow: 'Hubungi IDKA Solutions',
     heroTitle: 'Siap Membangun',
-    heroTitleAccent: 'Website Anda?',
-    heroSubtitle: 'Isi formulir berikut untuk mendapatkan proposal proyek yang sesuai. Konsultasi pertama selalu gratis.',
+    heroTitleAccent: 'Website atau App Anda?',
+    heroSubtitle: 'Isi formulir berikut untuk proposal website atau aplikasi mobile. Konsultasi pertama selalu gratis.',
 
     step1Label: 'Data diri',
-    step2Label: 'Detail web',
+    step2Label: 'Detail proyek',
     step3Label: 'Timeline',
 
     fieldNama: 'Nama Lengkap',
@@ -1314,24 +1355,39 @@ const id: Translations = {
     fieldBisnisPlaceholder: 'Nama bisnis atau brand Anda',
     fieldJenisUsaha: 'Jenis Usaha',
     fieldJenisUsahaPlaceholder: 'mis. Kuliner, Fashion, Jasa, dll.',
-    fieldTujuanWebsite: 'Tujuan Website',
-    fieldTujuanWebsitePlaceholder: 'mis. Menarik lebih banyak pelanggan, meningkatkan kredibilitas brand, mempermudah pemesanan online, dll.',
-    fieldJenisWebsite: 'Jenis Website',
-    fieldJenisWebsitePlaceholder: 'Pilih jenis website',
-    fieldHalaman: 'Estimasi Halaman',
-    fieldHalamanPlaceholder: 'mis. Beranda, Tentang, Layanan, Kontak',
+    fieldJenisProyek: 'Jenis Proyek',
+    fieldJenisProyekPlaceholder: 'Pilih jenis proyek',
+    fieldTujuanWebsite: 'Tujuan Proyek',
+    fieldTujuanWebsitePlaceholder: 'mis. Menarik pelanggan baru, aplikasi kasir, MVP, penjualan online, dll.',
+    fieldJenisWebsite: 'Kategori',
+    fieldJenisWebsitePlaceholder: 'Pilih kategori',
+    fieldHalaman: 'Skala Proyek',
+    fieldHalamanPlaceholder: 'mis. 5 halaman website, atau 8 layar aplikasi',
     fieldFitur: 'Fitur yang Dibutuhkan',
-    fieldFiturPlaceholder: 'mis. Tombol WhatsApp, galeri produk, form kontak, Google Maps, dll.',
-    fieldDomain: 'Sudah punya domain?',
+    fieldFiturPlaceholder: 'mis. Tombol WhatsApp, katalog, login, push notification, Google Maps, dll.',
+    fieldDomain: 'Sudah punya domain, hosting, atau akun store?',
     fieldDeadline: 'Target Deadline',
-    fieldDeadlinePlaceholder: 'mis. akhir Agustus 2025',
+    fieldDeadlinePlaceholder: 'mis. 2 minggu, akhir bulan ini',
     fieldBudget: 'Kisaran Budget',
     fieldBudgetPlaceholder: 'Pilih kisaran budget',
     fieldPesan: 'Pesan Tambahan',
-    fieldPesanPlaceholder: 'Ada hal lain yang ingin Anda sampaikan?',
+    fieldPesanPlaceholder: 'Referensi website/app, fitur khusus, atau catatan lain yang perlu kami ketahui.',
+    section1Title: '1 · Data diri & bisnis',
+    section2Title: '2 · Detail proyek',
+    section3Title: '3 · Timeline & budget',
+    skipWa: 'Chat WhatsApp',
 
-    domainYes: 'Ya, sudah punya',
+    domainYes: 'Sudah punya keduanya',
+    domainHosting: 'Domain / hosting saja',
+    domainStore: 'Akun Play Store / App Store',
     domainNo: 'Belum / butuh bantuan',
+    domainUnknown: 'Tidak tahu',
+
+    projectTypes: [
+      'Website',
+      'Aplikasi Mobile (Android/iOS)',
+      'Website + Aplikasi Mobile',
+    ],
 
     websiteTypes: [
       'Landing Page',
@@ -1342,6 +1398,13 @@ const id: Translations = {
       'Website Katalog Produk',
       'Website Personal Brand',
       'Website Event',
+      'Aplikasi Android',
+      'Aplikasi iOS',
+      'Aplikasi Android & iOS (Flutter / React Native)',
+      'Aplikasi Kasir / POS',
+      'Aplikasi Katalog / Pemesanan',
+      'Aplikasi CRM / Internal',
+      'Aplikasi MVP Startup',
       'Lainnya',
     ],
 
@@ -1371,16 +1434,16 @@ const id: Translations = {
     waCtaTagline: 'Senin–Sabtu, 08.00–20.00 WIB',
 
     stepDataDiri: 'Data diri',
-    stepDetailWeb: 'Detail web',
+    stepDetailWeb: 'Detail proyek',
     stepTimeline: 'Timeline',
   },
 
   wa: {
-    heroConsult: 'Halo IDKA Solutions, saya ingin konsultasi website gratis (dari beranda).',
-    ctaConsult: 'Halo IDKA Solutions, saya ingin bertanya tentang website bisnis.',
-    serviceConsult: 'Halo IDKA Solutions, saya ingin bertanya tentang jasa website.',
-    navbar: 'Halo IDKA Solutions, saya ingin konsultasi website.',
-    kontakDirect: 'Halo IDKA Solutions, saya ingin konsultasi website terlebih dahulu (chat langsung, formulir kemudian).',
+    heroConsult: 'Halo IDKA Solutions, saya ingin konsultasi website atau aplikasi mobile (dari beranda).',
+    ctaConsult: 'Halo IDKA Solutions, saya ingin bertanya tentang website atau aplikasi mobile bisnis.',
+    serviceConsult: 'Halo IDKA Solutions, saya ingin bertanya tentang jasa website dan aplikasi mobile.',
+    navbar: 'Halo IDKA Solutions, saya ingin konsultasi website atau aplikasi mobile.',
+    kontakDirect: 'Halo IDKA Solutions, saya ingin konsultasi website atau aplikasi mobile terlebih dahulu (chat langsung, formulir kemudian).',
   },
 
   misc: {

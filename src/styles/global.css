@@ -59,6 +59,7 @@ body {
 #main-content {
   width: 100%;
   max-width: 100%;
+  overflow: visible;
   overflow-x: clip;
   padding-top: var(--navbar-height, 48px);
   min-height: calc(100vh - var(--navbar-height, 48px));
@@ -657,12 +658,14 @@ ul, ol {
    never position-locked or scroll-snapped, so the gesture remains immediate. */
 .section-reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity .55s ease-out, transform .7s var(--ease-out);
+  transform: none;
+  transition: opacity .55s ease-out;
 }
-.section-reveal--1 { transform: translate3d(-18px, 18px, 0); }
-.section-reveal--2 { transform: translate3d(18px, 18px, 0); }
-.section-reveal--3 { transform: translate3d(0, 24px, 0) scale(.99); }
+.section-reveal--1,
+.section-reveal--2,
+.section-reveal--3 {
+  transform: none;
+}
 .section-reveal.reveal--visible { opacity: 1; transform: none; }
 
 
@@ -703,8 +706,8 @@ ul, ol {
   .section-reveal--1,
   .section-reveal--2,
   .section-reveal--3 {
-    transform: translate3d(0, 14px, 0);
-    transition-duration: .45s, .55s;
+    transform: none;
+    transition-duration: .45s;
   }
 
   .hero__float {
@@ -1744,9 +1747,16 @@ ul, ol {
    Ensures 100% fit, seamless scaling, zero horizontal overflow, and smooth
    touch interactions on smartphones and tablet screens.
    ───────────────────────────────────────────────────────────────────────── */
-html, body {
-  max-width: 100vw;
-  overflow-x: hidden;
+html {
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: scroll;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 @media (max-width: 768px) {

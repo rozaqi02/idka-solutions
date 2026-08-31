@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ToastContainer from './components/Toast'
 import ErrorBoundary from './components/ErrorBoundary'
+import ScrollToTop from './components/ScrollToTop'
 import { useToast } from './hooks/useToast'
 import { LanguageProvider } from './context/LanguageContext'
 
@@ -43,8 +44,39 @@ function PageLoader() {
 function ScrollRestorer() {
   const location = useLocation()
   useEffect(() => {
+    if (location.hash) return
     window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
+  return null
+}
+
+function HashScroller() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (!hash) return
+    const id = decodeURIComponent(hash.replace(/^#/, ''))
+    if (!id) return
+
+    let tries = 0
+    let timer = 0
+
+    const go = () => {
+      const el = document.getElementById(id)
+      if (!el) {
+        if (tries++ < 24) timer = window.setTimeout(go, 50)
+        return
+      }
+      const navRaw = getComputedStyle(document.documentElement).getPropertyValue('--navbar-height')
+      const nav = Number.parseInt(navRaw, 10) || 76
+      const top = el.getBoundingClientRect().top + window.scrollY - nav - 16
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' })
+    }
+
+    timer = window.setTimeout(go, 80)
+    return () => window.clearTimeout(timer)
+  }, [pathname, hash])
+
   return null
 }
 
@@ -82,11 +114,13 @@ function App() {
             Skip to content
           </a>
           <ScrollRestorer />
+          <HashScroller />
           <Navbar />
           <main id="main-content">
             <AnimatedRoutes addToast={addToast} />
           </main>
           <Footer />
+          <ScrollToTop />
           <ToastContainer toasts={toasts} onRemove={removeToast} />
         </div>
       </BrowserRouter>

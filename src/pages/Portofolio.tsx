@@ -93,8 +93,8 @@ export default function Portofolio() {
   usePageTitle({
     title: lang === 'en' ? 'Portfolio' : 'Portofolio',
     description: lang === 'en'
-      ? 'IDKA Solutions Portfolio — examples of profile websites, company profiles, landing pages, and e-commerce.'
-      : 'Portofolio IDKA Solutions — contoh proyek website profil, company profile, landing page, dan e-commerce.',
+      ? 'IDKA Solutions portfolio — websites, company profiles, landing pages, e-commerce, and mobile apps.'
+      : 'Portofolio IDKA Solutions — website, company profile, landing page, e-commerce, dan aplikasi mobile.',
     path: '/portofolio',
   })
 

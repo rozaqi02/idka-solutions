@@ -48,7 +48,9 @@ function AccordionItem({
         className="faq-item__answer"
         aria-hidden={!open}
       >
-        <p>{answer}</p>
+        <div className="faq-item__answer-inner">
+          <p>{answer}</p>
+        </div>
       </div>
     </div>
   )
@@ -115,8 +117,8 @@ export default function Layanan() {
   usePageTitle({
     title: lang === 'en' ? 'Services' : 'Layanan',
     description: lang === 'en'
-      ? 'Professional website creation services: landing pages, company profiles, online stores, and portfolios. Transparent pricing, quality results.'
-      : 'Jasa pembuatan website profesional: landing page, company profile, toko online, dan portofolio. Harga transparan, hasil berkualitas.',
+      ? 'Professional website and mobile app services: landing pages, company profiles, online stores, and Android/iOS apps. Transparent pricing, quality results.'
+      : 'Jasa pembuatan website dan aplikasi mobile: landing page, company profile, toko online, dan aplikasi Android/iOS. Harga transparan, hasil berkualitas.',
     path: '/layanan',
   })
 
@@ -127,10 +129,9 @@ export default function Layanan() {
     const el = document.getElementById(id)
     if (!el) return
     const timer = window.setTimeout(() => {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
       el.classList.add('layanan-card--highlight')
       window.setTimeout(() => el.classList.remove('layanan-card--highlight'), 2000)
-    }, 120)
+    }, 280)
     return () => window.clearTimeout(timer)
   }, [location.hash])
 

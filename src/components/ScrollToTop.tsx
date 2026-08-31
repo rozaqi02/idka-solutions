@@ -1,11 +1,16 @@
 import { useState, useEffect } from 'react'
+import { useLanguage } from '../context/LanguageContext'
 import './ScrollToTop.css'
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false)
+  const { lang } = useLanguage()
 
   useEffect(() => {
-    const handleScroll = () => setVisible(window.scrollY > 400)
+    const handleScroll = () => {
+      const root = document.scrollingElement || document.documentElement
+      setVisible(root.scrollTop > 400)
+    }
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
@@ -18,7 +23,7 @@ export default function ScrollToTop() {
       type="button"
       className={`scroll-top${visible ? ' scroll-top--visible' : ''}`}
       onClick={scrollUp}
-      aria-label="Kembali ke atas"
+      aria-label={lang === 'en' ? 'Back to top' : 'Kembali ke atas'}
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
     >

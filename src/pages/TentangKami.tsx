@@ -7,6 +7,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useHeroEnter } from '../hooks/useHeroEnter'
 import { usePageTitle } from '../hooks/usePageTitle'
 import WordReveal from '../components/WordReveal'
+import CountUp from '../components/CountUp'
 import ScribbleUnderline from '../components/ScribbleUnderline'
 import ContinuousLineArt from '../components/ContinuousLineArt'
 import TechLogo from '../components/TechLogo'
@@ -26,8 +27,8 @@ export default function TentangKami() {
   usePageTitle({
     title: lang === 'en' ? 'About Us' : 'Tentang Kami',
     description: lang === 'en'
-      ? 'Learn about IDKA Solutions — a digital partner helping businesses appear professional online through modern, impactful websites.'
-      : 'Kenali IDKA Solutions — mitra digital yang membantu bisnis tampil profesional online melalui website modern dan berdampak.',
+      ? 'Learn about IDKA Solutions — a digital partner helping businesses appear professional online through modern websites and mobile apps.'
+      : 'Kenali IDKA Solutions — mitra digital yang membantu bisnis tampil profesional online melalui website dan aplikasi mobile yang modern dan berdampak.',
     path: '/tentang',
   })
 
@@ -81,7 +82,7 @@ export default function TentangKami() {
                 <div className="story-card__stats">
                   {stats.map((s) => (
                     <div key={s.num} className="story-stat art-card__tag-doodle">
-                      <span className="story-stat__num">{s.num}</span>
+                      <span className="story-stat__num"><CountUp value={s.num} /></span>
                       <span className="story-stat__label">{s.label}</span>
                     </div>
                   ))}
@@ -114,7 +115,7 @@ export default function TentangKami() {
           <div className="story-mobile-stats">
             {stats.map((s) => (
               <div key={s.num} className="story-mobile-stat">
-                <span className="story-mobile-stat__num">{s.num}</span>
+                <span className="story-mobile-stat__num"><CountUp value={s.num} /></span>
                 <span className="story-mobile-stat__label">{s.label}</span>
               </div>
             ))}
