@@ -14,11 +14,336 @@
   background: #fbf9f4;
 }
 
+/* =============================================
+   HERO JUMP GRID — daftar produk yang bisa
+   diklik untuk smooth-scroll ke card-nya.
+   ============================================= */
+.produk-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.produk-jump__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.7rem 1.3rem;
+  background: #ffffff;
+  border: 2.5px solid #1e1b4b;
+  border-radius: 200px;
+  box-shadow: 4px 4px 0px #1e1b4b;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+}
+
+.produk-jump__chip svg {
+  transition: transform 0.25s ease;
+}
+
+.produk-jump__chip:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px #5e17eb;
+}
+
+.produk-jump__chip:hover svg {
+  transform: translateY(2px);
+}
+
+.produk-jump__chip:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px #1e1b4b;
+}
+
+.produk-jump__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #1e1b4b;
+  flex-shrink: 0;
+}
+
+.produk-jump__dot--emerald { background: #34d399; }
+.produk-jump__dot--blue { background: #38bdf8; }
+
+/* Anchor offset agar scroll tidak tertutup navbar */
+.produk-anchor {
+  scroll-margin-top: 110px;
+}
+
+#produk-ngelamar {
+  scroll-margin-top: 110px;
+}
+
+.produk-page .ngelamar-spotlight {
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* =============================================
+   NGELAMAR FITUR + SPESIFIKASI
+   Di halaman produk, di bawah overlay.
+   ============================================= */
+.produk-ngelamar-detail {
+  background: #fbf9f4;
+  padding: 0 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.produk-ngelamar-detail__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+}
+
+.produk-ngelamar-detail__panel {
+  background: #ffffff;
+  border: 2.5px solid #1e1b4b;
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  box-shadow: 6px 6px 0px #1e1b4b;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+}
+
+.produk-ngelamar-detail__panel:nth-child(2) {
+  border-radius: 25px 255px 25px 225px / 225px 25px 255px 25px;
+}
+
+.produk-ngelamar-detail__panel:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0px #5e17eb;
+}
+
+.produk-ngelamar-detail__title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: #1e1b4b;
+  letter-spacing: var(--tracking-heading);
+  margin: 0 0 var(--space-lg);
+  line-height: var(--leading-heading);
+}
+
+.produk-ngelamar-detail__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.produk-ngelamar-detail__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: #4a4458;
+}
+
+.produk-ngelamar-detail__features svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: #00875a;
+}
+
+.produk-ngelamar-detail__specs {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.produk-ngelamar-detail__spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 2px dashed rgba(30, 27, 75, 0.18);
+}
+
+.produk-ngelamar-detail__spec-row:last-child {
+  border-bottom: none;
+}
+
+.produk-ngelamar-detail__spec-row dt {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
+  color: #8a83a3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.produk-ngelamar-detail__spec-row dd {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: #1e1b4b;
+  text-align: right;
+  line-height: var(--leading-snug);
+}
+
+@media (max-width: 820px) {
+  .produk-ngelamar-detail__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .produk-ngelamar-detail__spec-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .produk-ngelamar-detail__spec-row dd {
+    text-align: left;
+  }
+}
+
 .produk-bento {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 28px;
   margin-top: 2rem;
+}
+
+.produk-bento > :only-child {
+  grid-column: 1 / -1;
+  max-width: 520px;
+  width: 100%;
+  justify-self: center;
+}
+
+/* =============================================
+   NGELAMAR WIDE CARD — card doodle putih khas
+   IDKA, gambar kedua HP besar di dalamnya.
+   1 baris 1 card, rapi di semua layar.
+   ============================================= */
+.produk-wide {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  background: #ffffff;
+  border: 2.5px solid #1e1b4b;
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  box-shadow: 6px 6px 0px #1e1b4b;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  margin-top: 2rem;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+}
+
+.produk-wide:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0px #5e17eb;
+}
+
+.produk-wide__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.produk-wide__badge {
+  display: inline-block;
+  padding: 0.4rem 0.95rem;
+  border-radius: 200px;
+  background: #e6f4ea;
+  border: 2px solid #1e1b4b;
+  box-shadow: 3px 3px 0px #1e1b4b;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
+  color: #1e1b4b;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-sm);
+}
+
+.produk-wide__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  font-weight: var(--weight-bold);
+  color: #1e1b4b;
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.produk-wide__tagline {
+  font-size: var(--text-lead);
+  color: #4a4458;
+  line-height: var(--leading-body);
+  margin: 0 0 var(--space-md);
+}
+
+.produk-wide__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.95rem 1.9rem;
+  border-radius: 200px;
+  background: #5e17eb;
+  color: #ffffff;
+  border: 2.5px solid #1e1b4b;
+  font-size: var(--text-body);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  box-shadow: 5px 5px 0px #1e1b4b;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+}
+
+.produk-wide__btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px #1e1b4b;
+}
+
+/* Gambar kedua HP: besar, tanpa border keras, di dalam card */
+.produk-wide__media {
+  position: relative;
+  margin: 0;
+  line-height: 0;
+}
+
+.produk-wide__media img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  border-radius: clamp(18px, 3vw, 28px);
+  filter: drop-shadow(0 18px 36px rgba(30, 27, 75, 0.2));
+}
+
+@media (max-width: 820px) {
+  .produk-wide {
+    grid-template-columns: 1fr;
+    border-radius: 40px 40px 200px 40px / 40px 200px 40px 200px;
+  }
+
+  .produk-wide__media img {
+    margin: 0 auto;
+    max-width: 320px;
+  }
+
+  .produk-wide__content {
+    align-items: stretch;
+  }
+
+  .produk-wide__btn {
+    justify-content: center;
+  }
 }
 
 .produk-card {

@@ -7,6 +7,7 @@ import { getLocalizedPortfolio, getLocalizedProducts } from '../data/getLocalize
 import WordReveal from '../components/WordReveal'
 import ScribbleUnderline from '../components/ScribbleUnderline'
 import ContinuousLineArt from '../components/ContinuousLineArt'
+import NgelamarSpotlight from '../components/NgelamarSpotlight'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useHeroEnter } from '../hooks/useHeroEnter'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -635,6 +636,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 6b. Ngelamar — overlay teaser, lihat detail ke /produk */}
+      <NgelamarSpotlight />
 
       {/* 7. Paket Harga Transparan — Kiblat Layanan.tsx (layanan-packages) */}
       <section className="section layanan-packages" aria-labelledby="packages-heading">
