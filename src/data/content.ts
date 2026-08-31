@@ -253,7 +253,7 @@ export const portfolio = [
     title: 'Ngelamar App (v2.32.0)',
     category: 'Mobile App',
     period: 'Sep 2026',
-    screenshot: '/portfolio/ngelamar-app.webp',
+    screenshot: '/ngelamar/ngelamar-promo-1.png?v=white',
     url: '/Ngelamar.apk',
     description: 'Tracker lamaran kerja pribadi: catat status, kalender seleksi, widget layar utama, dan data terenkripsi di HP. APK 23.5 MB untuk Android 64-bit.',
     longDescription: 'Catat cepat atau lengkap, impor tautan atau Excel, nilai tawaran gaji vs UMR, kalender rekrutmen yang bisa disinkron ke kalender HP, plus widget 4 ukuran. Data tetap di perangkat, cadangan Google opsional. Gratis, tanpa iklan. v2.32.0.',

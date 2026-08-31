@@ -199,7 +199,7 @@ export function getLocalizedPortfolio(lang: Lang) {
         title: 'Ngelamar App (v2.32.0)',
         category: 'Mobile App',
         period: 'Sep 2026',
-        screenshot: '/portfolio/ngelamar-app.webp',
+        screenshot: '/ngelamar/ngelamar-promo-1.png?v=white',
         url: '/Ngelamar.apk',
         description: 'A personal job tracker: application statuses, a selection calendar, home-screen widgets, and encrypted data on the phone. 23.5 MB APK for 64-bit Android.',
         longDescription: 'Quick or full logging, link or Excel import, salary checks vs city minimum wages, a recruitment calendar that can sync to the phone calendar, plus 4 widget sizes. Data stays on the device. Google backup is optional. Free, no ads. v2.32.0.',

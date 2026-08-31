@@ -150,6 +150,21 @@
   background: #fbf9f4;
 }
 
+.porto-card__visual--app {
+  background: #ffffff;
+}
+
+.porto-img-wrap--contain {
+  background: #ffffff;
+  aspect-ratio: 4 / 3;
+}
+
+.porto-img-wrap--contain .porto-card__screenshot {
+  object-fit: contain;
+  object-position: center;
+  padding: 10px 12px;
+}
+
 .porto-card__screenshot {
   width: 100%;
   height: 100%;

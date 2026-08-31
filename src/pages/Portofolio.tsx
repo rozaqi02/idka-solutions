@@ -16,7 +16,19 @@ function webpToPngFallback(src: string) {
   return src.endsWith('.webp') ? src.replace(/\.webp$/i, '.png') : src
 }
 
-function PortoImage({ src, alt, width, height }: { src: string; alt: string; width?: number; height?: number }) {
+function PortoImage({
+  src,
+  alt,
+  width,
+  height,
+  contain = false,
+}: {
+  src: string
+  alt: string
+  width?: number
+  height?: number
+  contain?: boolean
+}) {
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState(false)
   const [currentSrc, setCurrentSrc] = useState(src)
@@ -41,7 +53,7 @@ function PortoImage({ src, alt, width, height }: { src: string; alt: string; wid
   }
 
   return (
-    <div className="porto-img-wrap">
+    <div className={`porto-img-wrap${contain ? ' porto-img-wrap--contain' : ''}`}>
       {!loaded && !error && <div className="porto-img-skeleton" aria-hidden="true" />}
       {!error ? (
         <img
@@ -145,18 +157,38 @@ export default function Portofolio() {
 
           {/* Cards Grid */}
           <div className="porto-grid" role="list">
-            {filtered.map((item, i) => (
+            {filtered.map((item, i) => {
+              const itemUrl = 'url' in item && item.url ? (item.url as string) : '#'
+              const isApp =
+                item.category === 'Mobile App' || itemUrl.endsWith('.apk') || item.icon === 'smartphone'
+              return (
               <a
                 key={item.id}
-                href={'url' in item && item.url ? (item.url as string) : '#'}
+                href={itemUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`porto-card art-card art-card--v${(i % 4) + 1} reveal`}
+                className={`porto-card art-card art-card--v${(i % 4) + 1} reveal${isApp ? ' porto-card--app' : ''}`}
                 role="listitem"
-                aria-label={`${item.title} - kunjungi website`}
+                aria-label={`${item.title} - ${isApp ? (lang === 'en' ? 'download app' : 'unduh aplikasi') : (lang === 'en' ? 'open live website' : 'buka website live')}`}
               >
-                {/* Visual macOS Browser Mockup */}
-                <div className="porto-card__visual">
+                <div className={`porto-card__visual${isApp ? ' porto-card__visual--app' : ''}`}>
+                  {isApp ? (
+                    'screenshot' in item && item.screenshot ? (
+                      <PortoImage
+                        src={item.screenshot as string}
+                        alt={`${item.title}`}
+                        width={800}
+                        height={500}
+                        contain
+                      />
+                    ) : (
+                      <div className="porto-card__browser-placeholder">
+                        <div style={{ width: 80, height: 60, opacity: 0.5 }}>
+                          <ContinuousLineArt type={item.icon} />
+                        </div>
+                      </div>
+                    )
+                  ) : (
                   <div className="porto-card__browser">
                     <div className="porto-card__browser-bar" aria-hidden="true">
                       <div className="porto-card__browser-dots">
@@ -164,9 +196,9 @@ export default function Portofolio() {
                         <span className="dot--yellow" />
                         <span className="dot--green" />
                       </div>
-                      {'url' in item && item.url ? (
+                      {itemUrl !== '#' ? (
                         <div className="porto-card__browser-url-text">
-                          {(item.url as string).replace('https://', '')}
+                          {itemUrl.replace('https://', '')}
                         </div>
                       ) : (
                         <div className="porto-card__browser-url" />
@@ -187,6 +219,7 @@ export default function Portofolio() {
                       </div>
                     )}
                   </div>
+                  )}
                 </div>
 
                 {/* Body */}
@@ -222,7 +255,8 @@ export default function Portofolio() {
                   </span>
                 </div>
               </a>
-            ))}
+              )
+            })}
           </div>
 
           {filtered.length === 0 && (

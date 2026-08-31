@@ -216,7 +216,7 @@ export default function Produk() {
                   ) : (
                     <div className="produk-image-wrapper">
                       <img
-                        src="/portfolio/ngelamar-app.png"
+                        src="/ngelamar/ngelamar-promo-1.png?v=white"
                         alt="Tampilan Aplikasi"
                         className="produk-image-direct"
                         loading="lazy"
