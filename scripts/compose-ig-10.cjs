@@ -3,14 +3,12 @@
  */
 const sharp = require('sharp');
 const path = require('path');
-const fs = require('fs');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public', 'marketing', 'ig-posts', '10.jpg');
 const LOGO = path.join(ROOT, 'public', 'logo-idka-solutions.png');
 const W = 1080;
 const H = 1350;
-const PRIMARY = '#5e17eb';
 
 /** Turn near-black background of logo into transparency */
 async function logoTransparent(maxHeight = 160) {

@@ -44,7 +44,7 @@ async function main() {
       ) {
         try {
           el.click();
-        } catch (_) {
+        } catch {
           /* ignore */
         }
       }
@@ -53,7 +53,7 @@ async function main() {
     document.querySelectorAll('[class*="close"], [class*="Close"]').forEach((el) => {
       try {
         el.click();
-      } catch (_) {
+      } catch {
         /* ignore */
       }
     });

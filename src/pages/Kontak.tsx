@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { FormEvent } from 'react'
 import { company } from '../data/content'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import { getT } from '../data/translations'
 import type { ToastType } from '../hooks/useToast'
 import { useScrollReveal } from '../hooks/useScrollReveal'

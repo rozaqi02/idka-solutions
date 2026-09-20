@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import './NgelamarSpotlight.css'
 
 type CtaMode = 'detail' | 'download'

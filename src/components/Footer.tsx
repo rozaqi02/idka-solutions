@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { company } from '../data/content'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import { getT } from '../data/translations'
 import ScribbleUnderline from './ScribbleUnderline'
 import ContinuousLineArt from './ContinuousLineArt'

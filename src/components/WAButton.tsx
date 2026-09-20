@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { company } from '../data/content'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import { getT } from '../data/translations'
 import './WAButton.css'
 

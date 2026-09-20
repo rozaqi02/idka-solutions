@@ -3,8 +3,11 @@
 :root {
   --motion-rise: 22px;
   --motion-rise-sm: 14px;
-  --motion-section: 0.8s var(--ease-out);
-  --motion-item: 0.68s var(--ease-out);
+  --motion-section: 1.6s ease;
+  --motion-item: 1.65s ease;
+  --motion-enter-transform: 1.85s;
+  --motion-doodle-loop: 8s;
+  --motion-stagger-step: 120ms;
 }
 
 ::selection {
@@ -50,14 +53,14 @@ section[id],
   transform: translate3d(0, var(--motion-rise), 0);
   transition:
     opacity var(--motion-item) var(--stagger, 0ms),
-    transform 0.78s var(--ease-out) var(--stagger, 0ms);
+    transform var(--motion-enter-transform) ease var(--stagger, 0ms);
 }
 
-.reveal--delay-1 { --stagger: 70ms; }
-.reveal--delay-2 { --stagger: 140ms; }
-.reveal--delay-3 { --stagger: 210ms; }
-.reveal--delay-4 { --stagger: 280ms; }
-.reveal--delay-5 { --stagger: 350ms; }
+.reveal--delay-1 { --stagger: calc(var(--motion-stagger-step) * 1); }
+.reveal--delay-2 { --stagger: calc(var(--motion-stagger-step) * 2); }
+.reveal--delay-3 { --stagger: calc(var(--motion-stagger-step) * 3); }
+.reveal--delay-4 { --stagger: calc(var(--motion-stagger-step) * 4); }
+.reveal--delay-5 { --stagger: calc(var(--motion-stagger-step) * 5); }
 
 .reveal--delay-1,
 .reveal--delay-2,
@@ -72,7 +75,7 @@ section[id],
   transform: translate3d(-18px, 10px, 0);
   transition:
     opacity var(--motion-item) var(--stagger, 0ms),
-    transform 0.78s var(--ease-out) var(--stagger, 0ms);
+    transform var(--motion-enter-transform) ease var(--stagger, 0ms);
 }
 
 .reveal--right {
@@ -80,15 +83,15 @@ section[id],
   transform: translate3d(18px, 10px, 0);
   transition:
     opacity var(--motion-item) var(--stagger, 0ms),
-    transform 0.78s var(--ease-out) var(--stagger, 0ms);
+    transform var(--motion-enter-transform) ease var(--stagger, 0ms);
 }
 
 .reveal--scale {
   opacity: 0;
   transform: translate3d(0, 12px, 0) scale(0.985);
   transition:
-    opacity 0.62s var(--ease-out) var(--stagger, 0ms),
-    transform 0.72s var(--ease-out) var(--stagger, 0ms);
+    opacity 1.6s ease var(--stagger, 0ms),
+    transform 1.8s ease var(--stagger, 0ms);
 }
 
 .reveal--visible {
@@ -102,7 +105,7 @@ section[id],
 .section-reveal--3 {
   opacity: 0;
   transform: none;
-  transition: opacity 0.55s var(--ease-out);
+  transition: opacity 1.5s ease;
 }
 
 .section-reveal.reveal--visible {
@@ -112,7 +115,7 @@ section[id],
 
 /* 13. Page enter — opacity only so the document stays the sole scrollport */
 .page-enter {
-  animation: pageEnter 0.32s var(--ease-out) both;
+  animation: pageEnter 1s ease both;
 }
 
 @keyframes pageEnter {
@@ -120,19 +123,46 @@ section[id],
   to   { opacity: 1; }
 }
 
-/* 19. Scribble underlines draw in ~1s, not 15s */
+/* Doodles draw only while visible, then pause briefly and redraw in a loop. */
 .scribble-underline-svg path,
-.scribble-underline-svg .scribble-path,
-.scribble-underline-svg .scribble-path-sub {
-  animation-duration: 0.9s !important;
+.continuous-line-svg path,
+.process-line-svg path,
+.doodle-badge__bg path {
+  animation: none !important;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
 }
 
-.reveal--visible .scribble-underline-svg path,
-.section-reveal.reveal--visible .scribble-underline-svg path,
-[data-hero-enter] .scribble-underline-svg path,
-.apple-hero .scribble-underline-svg path,
-.artistic-hero .scribble-underline-svg path {
-  animation-duration: 0.9s !important;
+.scribble-underline-svg.doodle-in-view path,
+.continuous-line-svg.doodle-in-view path,
+.process-line-svg.doodle-in-view path,
+.doodle-badge__bg.doodle-in-view path {
+  animation: doodleDrawLoop var(--motion-doodle-loop) ease-in-out infinite !important;
+}
+
+.continuous-line-svg.doodle-in-view path:nth-child(2),
+.scribble-underline-svg.doodle-in-view path:nth-child(2) {
+  animation-delay: 300ms !important;
+}
+
+.continuous-line-svg.doodle-in-view path:nth-child(3) {
+  animation-delay: 520ms !important;
+}
+
+@keyframes doodleDrawLoop {
+  0% { stroke-dashoffset: 900; opacity: 0; }
+  6% { opacity: 1; }
+  68%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  97%, 100% { stroke-dashoffset: 900; opacity: 0; }
+}
+
+/* Give every hero entrance more room to breathe. */
+[data-hero-enter].hero-in--play .hero-in__item:not(.hero-in__item--title) {
+  animation-duration: 2.2s !important;
+}
+
+[data-hero-enter].hero-in--play .word-reveal__word {
+  animation-duration: 1.65s !important;
 }
 
 /* 15. Doodle press on interactive cards/buttons */
@@ -272,7 +302,7 @@ section[id],
 
 /* 12. Footer links */
 .footer-canvas.reveal--visible .footer__grid > * {
-  animation: footerRise 0.7s var(--ease-out) both;
+  animation: footerRise 1.7s ease both;
 }
 
 .footer-canvas.reveal--visible .footer__grid > *:nth-child(2) { animation-delay: 80ms; }
@@ -346,6 +376,8 @@ section[id],
 @media (max-width: 768px) {
   :root {
     --motion-rise: 14px;
+    --motion-enter-transform: 1.55s;
+    --motion-stagger-step: 80ms;
   }
 
   .reveal,
@@ -353,7 +385,7 @@ section[id],
   .reveal--right,
   .reveal--scale {
     transform: translate3d(0, 12px, 0);
-    transition-duration: 0.5s, 0.58s;
+    transition-duration: 1.35s, 1.55s;
   }
 
   .section-reveal,
@@ -361,22 +393,28 @@ section[id],
   .section-reveal--2,
   .section-reveal--3 {
     transform: none;
-    transition-duration: 0.45s;
+    transition-duration: 1.25s;
   }
 
-  .reveal--delay-1 { --stagger: 40ms; }
-  .reveal--delay-2 { --stagger: 80ms; }
-  .reveal--delay-3 { --stagger: 120ms; }
-  .reveal--delay-4 { --stagger: 160ms; }
-  .reveal--delay-5 { --stagger: 200ms; }
-
   .page-enter {
-    animation-duration: 0.28s;
+    animation-duration: 0.85s;
+  }
+
+  [data-hero-enter].hero-in--lite.hero-in--play .hero-in__item--tag,
+  [data-hero-enter].hero-in--lite.hero-in--play .hero-in__item--sub,
+  [data-hero-enter].hero-in--lite.hero-in--play .hero-in__item--actions,
+  [data-hero-enter].hero-in--lite.hero-in--play .hero-in__item--stats,
+  [data-hero-enter].hero-in--lite.hero-in--play .hero-in__item--extra,
+  [data-hero-enter].hero-in--lite.hero-in--play .hero-in__item--visual {
+    animation-duration: 1.7s !important;
+  }
+
+  [data-hero-enter].hero-in--lite.hero-in--play .word-reveal__word {
+    animation-duration: 1.35s !important;
   }
 
   .footer-canvas.reveal--visible .footer__grid > * {
-    animation: none;
-    opacity: 1;
+    animation: footerRise 1.35s ease both;
   }
 }
 
@@ -410,5 +448,14 @@ section[id],
 
   .localnav {
     transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .scribble-underline-svg path,
+  .continuous-line-svg path,
+  .process-line-svg path,
+  .doodle-badge__bg path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
   }
 }

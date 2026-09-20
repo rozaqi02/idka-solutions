@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import { getT } from '../data/translations'
 import { getLocalizedPortfolio } from '../data/getLocalizedData'
 import { useScrollReveal } from '../hooks/useScrollReveal'

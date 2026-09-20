@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { techStack } from '../data/content'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import { getT } from '../data/translations'
 import { getLocalizedCompany, getLocalizedStats, getLocalizedWorkValues, getLocalizedTeamMembers } from '../data/getLocalizedData'
 import { useScrollReveal } from '../hooks/useScrollReveal'

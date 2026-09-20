@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 
 /**
  * One-shot hero entrance for [data-hero-enter="variant"].
  * - Desktop: creative per-route keyframes (see hero-enter.css)
  * - Mobile / coarse pointer: .hero-in--lite (opacity + translate only)
- * - After ~1.1s: .hero-in--settled drops will-change for cheap scrolling
+ * - Starts only when the hero intersects the viewport
+ * - Settles after the longer entrance finishes and drops will-change
  */
 export function useHeroEnter() {
   const { lang } = useLanguage()
@@ -29,43 +30,51 @@ export function useHeroEnter() {
     }
     applyLite()
 
-    const play = () => {
+    const play = (el: HTMLElement) => {
       if (cancelled) return
-      roots.forEach((el) => {
-        // If hero is already settled from a previous run (e.g. language switch), keep it settled instantly
-        if (el.classList.contains('hero-in--settled')) {
-          el.classList.add('hero-in--play')
-          return
-        }
-        el.classList.remove('hero-in--play', 'hero-in--settled')
-        void el.offsetWidth
-        if (reduceMq.matches) {
-          // Skip animation — CSS reduced-motion already forces final state
-          el.classList.add('hero-in--play', 'hero-in--settled')
-          return
-        }
+
+      // If hero is already settled from a previous run (e.g. language switch), keep it settled instantly.
+      if (el.classList.contains('hero-in--settled')) {
         el.classList.add('hero-in--play')
-      })
+        return
+      }
+
+      el.classList.remove('hero-in--play', 'hero-in--settled')
+      void el.offsetWidth
+      if (reduceMq.matches) {
+        el.classList.add('hero-in--play', 'hero-in--settled')
+        return
+      }
+      el.classList.add('hero-in--play')
 
       window.clearTimeout(settleTimer)
-      // Let the final ink-written words finish before clearing animation state.
+      // Let the slower entrance and final ink-written words finish before settling.
       settleTimer = window.setTimeout(() => {
         if (cancelled) return
-        roots.forEach((el) => el.classList.add('hero-in--settled'))
-      }, liteMq.matches ? 1500 : 1600)
+        el.classList.add('hero-in--settled')
+      }, liteMq.matches ? 3400 : 4200)
     }
 
-    const id1 = requestAnimationFrame(() => {
-      requestAnimationFrame(play)
-    })
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          play(entry.target as HTMLElement)
+          observer.unobserve(entry.target)
+        })
+      },
+      { threshold: 0.15, rootMargin: '0px' },
+    )
+
+    roots.forEach((el) => observer.observe(el))
 
     const onLiteChange = () => applyLite()
     liteMq.addEventListener('change', onLiteChange)
 
     return () => {
       cancelled = true
-      cancelAnimationFrame(id1)
       window.clearTimeout(settleTimer)
+      observer.disconnect()
       liteMq.removeEventListener('change', onLiteChange)
     }
   }, [lang])

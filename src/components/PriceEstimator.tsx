@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import { company } from '../data/content'
 import ContinuousLineArt from './ContinuousLineArt'
 import ScribbleUnderline from './ScribbleUnderline'
@@ -176,7 +176,7 @@ export default function PriceEstimator() {
         // ignore
       }
     }
-  }, [isComplete, activeTab, typeLabel, subLabel, selectedFeatureNames.length, low, high, lang])
+  }, [isComplete, activeTab, typeLabel, subLabel, selectedFeatureNames, priceRangeStr, low, high])
 
   const waText = encodeURIComponent(
     isEn

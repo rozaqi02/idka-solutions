@@ -1,4 +1,4 @@
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import './LangSwitcher.css'
 
 /* Art Canvas Hand-Drawn UK Flag SVG */

@@ -1,5 +1,5 @@
 import type { Lang } from './translations'
-import { company, portfolio as rawPortfolio, products as rawProducts, teamMembers as rawTeamMembers, workValues as rawWorkValues, stats as rawStats } from './content'
+import { company, portfolio as rawPortfolio, products as rawProducts, teamMembers as rawTeamMembers, testimonials as rawTestimonials, workValues as rawWorkValues, stats as rawStats } from './content'
 
 export function getLocalizedCompany(lang: Lang) {
   if (lang === 'en') {
@@ -22,6 +22,29 @@ export function getLocalizedStats(lang: Lang) {
     ]
   }
   return rawStats
+}
+
+export function getLocalizedTestimonials(lang: Lang) {
+  if (lang === 'en') {
+    return [
+      {
+        ...rawTestimonials[0],
+        role: 'Owner, CIDIKA Travel',
+        content: 'Our website now looks more professional and makes it easier for travelers to contact us. The IDKA team was responsive and delivered what our business needed.',
+      },
+      {
+        ...rawTestimonials[1],
+        role: 'Director, CV. Pentagon Konstruksindo',
+        content: 'Our company profile is far more credible. Prospective clients get a stronger first impression, and IDKA understood our needs well.',
+      },
+      {
+        ...rawTestimonials[2],
+        role: 'Owner, Nutri Bunga',
+        content: 'It was completed in two weeks and ready for promotion right away. The site is clean, fast, and helps customers find our products.',
+      },
+    ]
+  }
+  return rawTestimonials
 }
 
 export function getLocalizedWorkValues(lang: Lang) {

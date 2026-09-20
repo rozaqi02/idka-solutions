@@ -12,7 +12,6 @@ const CIDIKA = path.join(ROOT, 'public', 'portfolio', 'cidika-travel.webp');
 const IMZAQI = path.join(ROOT, 'public', 'portfolio', 'imzaqi-store.webp');
 const W = 1080;
 const H = 1920;
-const PRIMARY = '#5e17eb';
 
 async function logoNoBlack(maxH = 72) {
   const { data, info } = await sharp(LOGO)
@@ -207,7 +206,6 @@ async function main() {
 
   const phoneL = await phoneMock(CIDIKA, 380, 760, -12);
   const phoneR = await phoneMock(IMZAQI, 360, 720, 10);
-  const lMeta = await sharp(phoneL).metadata();
   const rMeta = await sharp(phoneR).metadata();
 
   await sharp(bg)

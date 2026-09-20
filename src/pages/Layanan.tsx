@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { company, services, mobileAppPackage } from '../data/content'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import { getT } from '../data/translations'
 import PriceEstimator from '../components/PriceEstimator'
 import { useScrollReveal } from '../hooks/useScrollReveal'

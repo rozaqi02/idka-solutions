@@ -1,5 +1,5 @@
-import { useEffect, useState, useCallback, type CSSProperties } from 'react'
-import { useLanguage } from '../context/LanguageContext'
+import { useEffect, useState, useCallback, useMemo, type CSSProperties } from 'react'
+import { useLanguage } from '../context/languageContextState'
 import { getLocalizedPortfolio } from '../data/getLocalizedData'
 
 const INTERVAL_MS = 3500
@@ -21,17 +21,17 @@ export default function HeroPortfolioShowcase() {
   const [index, setIndex] = useState(0)
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({})
   const { lang } = useLanguage()
-  const portfolio = getLocalizedPortfolio(lang)
+  const portfolio = useMemo(() => getLocalizedPortfolio(lang), [lang])
 
-  // Preload all portfolio screenshots
+  // Preload the first visual only; the remaining screenshots can load lazily.
   useEffect(() => {
-    portfolio.forEach((p) => {
-      screenshotCandidates(p.screenshot).forEach((src) => {
-        const img = new Image()
-        img.src = src
-      })
-    })
-  }, [])
+    const first = portfolio[0]
+    if (!first) return
+    const [src] = screenshotCandidates(first.screenshot)
+    if (!src) return
+    const img = new Image()
+    img.src = src
+  }, [portfolio])
 
   // Automatic slideshow on all devices (mobile & desktop), uninterrupted by hover
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function HeroPortfolioShowcase() {
       setIndex((prev) => (prev + 1) % portfolio.length)
     }, INTERVAL_MS)
     return () => window.clearInterval(id)
-  }, [])
+  }, [portfolio.length])
 
   const goTo = useCallback((i: number) => {
     setIndex(i)
@@ -95,7 +95,7 @@ export default function HeroPortfolioShowcase() {
                   }`}
                   decoding="async"
                   fetchPriority={isActive ? 'high' : 'low'}
-                  loading="eager"
+                  loading={isActive ? 'eager' : 'lazy'}
                   draggable={false}
                   onError={() => {
                     if (!failedImages[item.id]) {

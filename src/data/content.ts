@@ -120,7 +120,7 @@ export const packages = [
       'Optimasi Performa Speed 90+',
       'SSL Keamanan Gratis (HTTPS)',
       'Garansi Bebas Bug 30 Hari',
-      'Revisi Sepuasnya (Garansi Kepuasan Total)',
+      'Revisi Desain Sampai Disetujui dalam Scope yang Disepakati',
       'Dukungan Peluncuran & Panduan',
     ],
     cta: 'Pilih Premium',

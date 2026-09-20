@@ -1,43 +1,22 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import { company } from '../data/content'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 import { getT } from '../data/translations'
-import { getLocalizedPortfolio, getLocalizedProducts } from '../data/getLocalizedData'
+import { getLocalizedPortfolio, getLocalizedTestimonials } from '../data/getLocalizedData'
 import WordReveal from '../components/WordReveal'
 import ScribbleUnderline from '../components/ScribbleUnderline'
 import ContinuousLineArt from '../components/ContinuousLineArt'
-import NgelamarSpotlight from '../components/NgelamarSpotlight'
+import HandDrawnBadge from '../components/HandDrawnBadge'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { useHeroEnter } from '../hooks/useHeroEnter'
 import { usePageTitle } from '../hooks/usePageTitle'
 import './Layanan.css'
+import './Home.css'
 
 const WA_BASE = 'https://wa.me/' + company.whatsapp + '?text='
 
-/* ─── Inline DoodleBadge (same as Layanan) ─────────────────────────────── */
-function DoodleBadge({ text, shape = 'oval', popular = false }: { text: string; shape?: 'oval' | 'tape' | 'cloud'; popular?: boolean }) {
-  return (
-    <div className={`doodle-badge doodle-badge--${shape} ${popular ? 'doodle-badge--popular' : ''}`}>
-      {shape === 'oval' && (
-        <svg className="doodle-badge__bg" viewBox="0 0 170 42" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 6,21 C 4,7 18,3 85,4 C 152,5 166,7 164,21 C 162,35 148,38 85,38 C 22,38 8,35 6,21 Z M 9,19 C 7,9 21,5 85,6 C 149,7 161,9 161,19 C 161,29 146,35 85,35 C 24,35 11,29 9,19 Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )}
-      {shape === 'tape' && (
-        <svg className="doodle-badge__bg" viewBox="0 0 170 42" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 4,8 L 166,2 L 162,36 L 8,40 Z M 2,12 L 168,6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )}
-      {shape === 'cloud' && (
-        <svg className="doodle-badge__bg" viewBox="0 0 170 42" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 15,25 C 5,20 10,8 25,10 C 35,2 60,4 75,10 C 95,2 125,5 135,12 C 155,10 165,22 155,32 C 160,40 135,42 120,38 C 105,44 75,40 60,38 C 40,42 20,40 15,25 Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      )}
-      <span className="doodle-badge__text">{text}</span>
-    </div>
-  )
-}
+const DoodleBadge = HandDrawnBadge
 
 /* ─── Process SVG Art ───────────────────────────────────────────────────── */
 function ProcessLineArt({ step }: { step: string }) {
@@ -72,7 +51,7 @@ function screenshotCandidates(src: string) {
   return [src]
 }
 
-function PreviewScreenshot({ src, alt, color }: { src: string; alt: string; color: string }) {
+function PreviewScreenshot({ src, alt, color, priority = false }: { src: string; alt: string; color: string; priority?: boolean }) {
   const candidates = screenshotCandidates(src)
   const [idx, setIdx] = useState(0)
   const [failed, setFailed] = useState(false)
@@ -103,7 +82,8 @@ function PreviewScreenshot({ src, alt, color }: { src: string; alt: string; colo
       className="portfolio-preview-card__screenshot"
       width={640}
       height={400}
-      loading="eager"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'low'}
       decoding="async"
       onLoad={(e) => { e.currentTarget.classList.add('portfolio-preview-card__screenshot--ready') }}
       onError={() => {
@@ -138,7 +118,7 @@ function PortfolioPreviewCard({ item, delay }: { item: PortfolioItem; delay: num
         )}
       </div>
       {item.screenshot ? (
-        <PreviewScreenshot src={item.screenshot} alt={`Screenshot ${item.title}`} color={item.color} />
+        <PreviewScreenshot src={item.screenshot} alt={`Screenshot ${item.title}`} color={item.color} priority={delay === 1} />
       ) : (
         <div className="portfolio-preview-card__placeholder" style={{ width: 80, height: 60, opacity: 0.5, margin: '0 auto' }}>
           <ContinuousLineArt type={item.icon} />
@@ -150,10 +130,13 @@ function PortfolioPreviewCard({ item, delay }: { item: PortfolioItem; delay: num
   const body = (
     <div className="portfolio-preview-card__body">
       <div className="portfolio-preview-card__top-meta">
-        <span className="portfolio-preview-card__category">{item.category}</span>
+        <span className="portfolio-preview-card__category">{item.category} · {item.period}</span>
       </div>
       <h3 className="portfolio-preview-card__title">{item.title}</h3>
       <p className="portfolio-preview-card__desc">{item.description}</p>
+      <p className="portfolio-preview-card__result">
+        <strong>{lang === 'en' ? 'Delivered:' : 'Hasil:'}</strong> {item.longDescription}
+      </p>
       <div className="portfolio-preview-card__tags">
         {item.tags.map((tag: string) => (
           <span key={tag} className="art-card__tag-doodle"><span className="art-card__tag-bullet">•</span> {tag}</span>
@@ -243,7 +226,7 @@ export default function Home() {
   const t = getT(lang)
 
   const portfolio = getLocalizedPortfolio(lang)
-  const products = getLocalizedProducts(lang)
+  const testimonials = getLocalizedTestimonials(lang)
 
   const PACKAGES = [
     {
@@ -347,41 +330,6 @@ export default function Home() {
     },
   ]
 
-  const WHY_US = [
-    {
-      icon: 'building' as const,
-      badge: t.home.why1Badge,
-      title: t.home.why1Title,
-      desc: t.home.why1Desc,
-      tags: ['Google Search', 'Google Maps'],
-      accent: 'indigo',
-    },
-    {
-      icon: 'shopping-bag' as const,
-      badge: t.home.why2Badge,
-      title: t.home.why2Title,
-      desc: t.home.why2Desc,
-      tags: lang === 'en' ? ['Clean Design', 'Responsive'] : ['Visual Clean', 'Responsive HP'],
-      accent: 'purple',
-    },
-    {
-      icon: 'cpu' as const,
-      badge: t.home.why3Badge,
-      title: t.home.why3Title,
-      desc: t.home.why3Desc,
-      tags: ['Quick Chat', 'Form Lead'],
-      accent: 'amber',
-    },
-    {
-      icon: 'shield-check' as const,
-      badge: t.home.why4Badge,
-      title: t.home.why4Title,
-      desc: t.home.why4Desc,
-      tags: ['High Speed', 'SSL'],
-      accent: 'emerald',
-    },
-  ]
-
   const PROCESS = [
     { n: '01', title: t.home.step1Title, desc: t.home.step1Desc },
     { n: '02', title: t.home.step2Title, desc: t.home.step2Desc },
@@ -453,7 +401,7 @@ export default function Home() {
           </div>
 
           <div className="artistic-grid">
-            {SERVICES.map((svc, i) => (
+            {SERVICES.slice(0, 3).map((svc, i) => (
               <div
                 key={svc.id}
                 id={svc.id}
@@ -493,43 +441,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Keunggulan IDKA — Kiblat Layanan.tsx */}
-      <section className="section layanan-artistic-section" aria-labelledby="why-heading">
+      {/* 3. Social proof dekat layanan untuk memperkuat keputusan */}
+      <section className="section layanan-artistic-section home-testimonials" aria-labelledby="testimonials-heading">
         <div className="container">
           <div className="section-header reveal artistic-header">
             <div className="section-tag doodle-tag">
-              <span>{t.home.whySectionTag}</span>
+              <span>{lang === 'en' ? 'Client Stories' : 'Cerita Klien'}</span>
             </div>
-            <h2 id="why-heading" className="section-title artistic-title">
-              {t.home.whySectionTitle}
+            <h2 id="testimonials-heading" className="section-title artistic-title">
+              {lang === 'en' ? 'Trusted by Growing Businesses' : 'Dipercaya Bisnis yang Terus Bertumbuh'}
               <ScribbleUnderline variant="zigzag" />
             </h2>
             <p className="section-subtitle artistic-subtitle">
-              {t.home.whySectionSubtitle}
+              {lang === 'en'
+                ? 'Real feedback from businesses whose websites are already live.'
+                : 'Pengalaman nyata dari bisnis yang websitenya sudah digunakan.'}
             </p>
           </div>
 
-          <div className="artistic-grid">
-            {WHY_US.map((item, i) => (
-              <div key={item.badge} className={`art-card art-card--v${(i % 4) + 1} art-card--${item.accent} reveal reveal--delay-${i + 1}`}>
-                <div className="art-card__top">
-                  <div className="art-card__illustration" aria-hidden="true">
-                    <ContinuousLineArt type={item.icon} />
-                  </div>
-                  <DoodleBadge text={item.badge} shape={i % 3 === 0 ? 'tape' : i % 3 === 1 ? 'cloud' : 'oval'} />
+          <div className="home-testimonials-grid">
+            {testimonials.map((item, i) => (
+              <figure key={item.id} className={`art-card home-testimonial art-card--v${i + 1} reveal reveal--delay-${i + 1}`}>
+                <div className="home-testimonial__rating" aria-label={`${item.rating} dari 5 bintang`}>
+                  {'★'.repeat(item.rating)}
                 </div>
-                <div className="art-card__content">
-                  <h3 className="art-card__title">{item.title}</h3>
-                  <p className="art-card__desc">{item.desc}</p>
-                </div>
-                <div className="art-card__tags">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="art-card__tag-doodle">
-                      <span className="art-card__tag-bullet">•</span> {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                <blockquote>“{item.content}”</blockquote>
+                <figcaption>
+                  <span className="home-testimonial__avatar" aria-hidden="true">{item.avatar}</span>
+                  <span>
+                    <strong>{item.name}</strong>
+                    <small>{item.role}</small>
+                  </span>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
@@ -602,55 +546,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. Produk Pipeline 2026 — Kiblat Layanan.tsx */}
-      <section className="section section--tint layanan-artistic-section" aria-labelledby="products-heading">
-        <div className="container">
-          <div className="section-header reveal artistic-header">
-            <div className="section-tag doodle-tag"><span>{t.home.productsSectionTag}</span></div>
-            <h2 id="products-heading" className="section-title artistic-title">
-              {t.home.productsSectionTitle}
-              <ScribbleUnderline variant="arc" />
-            </h2>
-            <p className="section-subtitle artistic-subtitle">
-              {t.home.productsSectionSubtitle}
-            </p>
-          </div>
-          <div className="artistic-grid">
-            {products.map((p, i) => (
-              <NavLink
-                key={p.id}
-                to="/produk"
-                className={`art-card art-card--v${(i % 4) + 1} reveal reveal--delay-${i + 1}`}
-                style={{ textDecoration: 'none', color: 'inherit' }}
-              >
-                <div className="art-card__top">
-                  <div className="art-card__illustration" aria-hidden="true">
-                    <ContinuousLineArt type={p.icon} />
-                  </div>
-                  <DoodleBadge text={p.status} shape={i % 2 === 0 ? 'tape' : 'cloud'} />
-                </div>
-                <div className="art-card__content">
-                  <h3 className="art-card__title">{p.title}</h3>
-                  <p className="art-card__desc">{p.tagline}</p>
-                </div>
-                <div className="art-card__footer">
-                  <span className="art-card__btn-doodle">
-                    <span>{t.home.productsLearnMore}</span>
-                    <svg className="art-card__btn-arrow" width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M 2 7 Q 10 3, 18 7 M 15 2 L 21 7 L 15 12" />
-                    </svg>
-                  </span>
-                </div>
-              </NavLink>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6b. Ngelamar — overlay teaser, lihat detail ke /produk */}
-      <NgelamarSpotlight />
-
-      {/* 7. Paket Harga Transparan — Kiblat Layanan.tsx (layanan-packages) */}
+      {/* 6. Paket Harga Transparan */}
       <section className="section layanan-packages" aria-labelledby="packages-heading">
         <div className="container">
           <div className="section-header reveal artistic-header">

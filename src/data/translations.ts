@@ -1,5 +1,5 @@
 // IDKA Solutions — Bilingual Translations (EN / ID)
-// Default language: English (en)
+// Default language: Indonesian (id)
 
 export type Lang = 'en' | 'id'
 
@@ -694,7 +694,7 @@ const en: Translations = {
       'Speed 90+ Performance Optimization',
       'Free SSL Security (HTTPS)',
       '30-Day Bug-Free Warranty',
-      'Unlimited Revisions (Total Satisfaction Guarantee)',
+      'Design Revisions Until Approved Within the Agreed Scope',
       'Launch Support & User Guide',
     ],
 
@@ -1202,7 +1202,7 @@ const id: Translations = {
       'Optimasi Performa Speed 90+',
       'SSL Keamanan Gratis (HTTPS)',
       'Garansi Bebas Bug 30 Hari',
-      'Revisi Sepuasnya (Garansi Kepuasan Total)',
+      'Revisi Desain Sampai Disetujui dalam Scope yang Disepakati',
       'Dukungan Peluncuran & Panduan',
     ],
 

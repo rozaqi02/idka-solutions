@@ -44,7 +44,6 @@ async function browserMock({
   width,
   height,
   rotate = 0,
-  bar = PRIMARY,
 }) {
   const barH = 32;
   const contentH = height - barH;
@@ -234,7 +233,6 @@ async function main() {
       height: s.h,
       rotate: s.rot,
     });
-    const meta = await sharp(mock).metadata();
     const left = Math.max(-40, Math.min(W - 80, s.x));
     const top = Math.max(0, Math.min(H - 80, s.y));
     layers.push({ input: mock, left, top });
@@ -257,7 +255,7 @@ async function main() {
       left: W - lm.width - 48,
       top: 48,
     });
-  } catch (_) {
+  } catch {
     /* optional */
   }
 

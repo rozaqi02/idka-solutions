@@ -1,15 +1,7 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import type { ReactNode } from 'react'
-
-export type Lang = 'en' | 'id'
-
-interface LanguageContextValue {
-  lang: Lang
-  setLang: (lang: Lang) => void
-  toggle: () => void
-}
-
-const LanguageContext = createContext<LanguageContextValue | null>(null)
+import type { Lang } from '../data/translations'
+import { LanguageContext } from './languageContextState'
 
 const STORAGE_KEY = 'idka-lang'
 
@@ -21,11 +13,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       // ignore
     }
-    return 'en' // default English
+    return 'id' // primary audience and static SEO metadata are Indonesian
   })
 
   useEffect(() => {
     document.documentElement.lang = lang === 'id' ? 'id' : 'en'
+    document.querySelector<HTMLMetaElement>('meta[property="og:locale"]')
+      ?.setAttribute('content', lang === 'id' ? 'id_ID' : 'en_US')
   }, [lang])
 
   const setLang = useCallback((next: Lang) => {
@@ -46,10 +40,4 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       {children}
     </LanguageContext.Provider>
   )
-}
-
-export function useLanguage(): LanguageContextValue {
-  const ctx = useContext(LanguageContext)
-  if (!ctx) throw new Error('useLanguage must be used inside <LanguageProvider>')
-  return ctx
 }

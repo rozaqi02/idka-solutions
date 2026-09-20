@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLanguage } from '../context/LanguageContext'
+import { useLanguage } from '../context/languageContextState'
 
 type Options = {
   threshold?: number
@@ -13,8 +13,8 @@ type Options = {
 
 /**
  * One-shot, non-blocking section and content reveal.
- * Sections keep their normal layout and remain scrollable while the visual entrance
- * plays once as they approach the viewport.
+ * Entrances start only after a target intersects the viewport. Doodle SVGs keep a
+ * separate in-view state so their drawing loop pauses while they are off-screen.
  */
 export function useScrollReveal(options: Options = {}) {
   const { threshold = 0.15, rootMargin = '0px 0px -15% 0px', watchKey } = options
@@ -23,11 +23,12 @@ export function useScrollReveal(options: Options = {}) {
   useEffect(() => {
     if (typeof window === 'undefined') return
 
-    // Reduced motion: show everything immediately
+    const revealSelector = '.reveal, .reveal--left, .reveal--right, .reveal--scale, .section-reveal'
+    const doodleSelector = '.scribble-underline-svg, .continuous-line-svg, .process-line-svg, .doodle-badge__bg'
+
+    // Reduced motion: show everything immediately and leave doodles static.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document
-        .querySelectorAll('.reveal, .reveal--left, .reveal--right, .reveal--scale, .section-reveal')
-        .forEach((el) => el.classList.add('reveal--visible'))
+      document.querySelectorAll(revealSelector).forEach((el) => el.classList.add('reveal--visible'))
       return
     }
 
@@ -50,12 +51,12 @@ export function useScrollReveal(options: Options = {}) {
         })
       })
 
-    const observer = new IntersectionObserver(
+    const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return
           entry.target.classList.add('reveal--visible')
-          observer.unobserve(entry.target)
+          revealObserver.unobserve(entry.target)
         })
       },
       {
@@ -64,18 +65,23 @@ export function useScrollReveal(options: Options = {}) {
       },
     )
 
-    const observe = () => {
-      document
-        .querySelectorAll<HTMLElement>('.reveal, .reveal--left, .reveal--right, .reveal--scale, .section-reveal')
-        .forEach((el) => {
-          const rect = el.getBoundingClientRect()
-          const inViewport = rect.top < window.innerHeight + 120 && rect.bottom > -120
-          if (inViewport || el.classList.contains('reveal--visible')) {
-            el.classList.add('reveal--visible')
-          } else {
-            observer.observe(el)
-          }
+    const doodleObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('doodle-in-view', entry.isIntersecting)
         })
+      },
+      { threshold: 0.05, rootMargin: '0px' },
+    )
+
+    const observe = () => {
+      document.querySelectorAll<HTMLElement>(revealSelector).forEach((el) => {
+        if (!el.classList.contains('reveal--visible')) revealObserver.observe(el)
+      })
+
+      document.querySelectorAll<SVGElement>(doodleSelector).forEach((el) => {
+        doodleObserver.observe(el)
+      })
     }
 
     observe()
@@ -83,7 +89,8 @@ export function useScrollReveal(options: Options = {}) {
 
     return () => {
       clearTimeout(timer)
-      observer.disconnect()
+      revealObserver.disconnect()
+      doodleObserver.disconnect()
     }
   }, [threshold, rootMargin, watchKey, lang])
 }
