@@ -49,7 +49,7 @@ export default function PriceEstimator() {
       key: 'type',
       label: isEn ? '1 · Website Type' : '1 · Jenis Website',
       options: [
-        { label: 'Landing Page', value: 300000, desc: isEn ? '1 high-conversion page' : '1 halaman fokus konversi' },
+        { label: 'Landing Page', value: 489000, desc: isEn ? '1 high-conversion page' : '1 halaman fokus konversi' },
         { label: 'Company Profile', value: 900000, desc: isEn ? '3-5 business profile pages' : '3-5 halaman profil bisnis' },
         { label: isEn ? 'Simple Online Store' : 'Toko Online Sederhana', value: 1200000, desc: isEn ? 'Catalog & WhatsApp order' : 'Katalog & tombol order' },
         { label: isEn ? 'Full Custom Web System' : 'Full Custom Web', value: 1700000, desc: isEn ? 'Custom web app & features' : 'Sistem & fitur web kustom' },
@@ -83,9 +83,9 @@ export default function PriceEstimator() {
   const mobileSteps: Step[] = [
     {
       key: 'type',
-      label: isEn ? '1 · Mobile App Type' : '1 · Jenis Aplikasi Mobile',
+      label: isEn ? '1 · Android App Type' : '1 · Jenis Aplikasi Android',
       options: [
-        { label: isEn ? 'Catalog / Business App' : 'App Katalog / Profil Bisnis', value: 1599000, desc: isEn ? 'Cross-platform Android & iOS' : 'Android & iOS Flutter' },
+        { label: isEn ? 'Catalog / Business App' : 'App Katalog / Profil Bisnis', value: 1189000, desc: isEn ? 'Custom Android app' : 'Aplikasi Android kustom' },
         { label: isEn ? 'POS / Cashier Mobile App' : 'App Kasir / POS Mobile', value: 2499000, desc: isEn ? 'Sales, inventory & reports' : 'Transaksi, stok & laporan' },
         { label: isEn ? 'Custom Startup / MVP' : 'Custom Startup / MVP App', value: 3999000, desc: isEn ? 'Complex workflow & API' : 'Sistem & API backend kustom' },
       ],
@@ -94,7 +94,7 @@ export default function PriceEstimator() {
       key: 'features',
       label: isEn ? '2 · Mobile Features' : '2 · Fitur Utama Aplikasi',
       options: [
-        { label: isEn ? 'Android & iOS Support' : 'Support Android & iOS', value: 0, desc: isEn ? 'Included' : 'Sudah termasuk' },
+        { label: isEn ? 'Android Support' : 'Dukungan Android', value: 0, desc: isEn ? 'Included' : 'Sudah termasuk' },
         { label: isEn ? 'Push Notifications' : 'Push Notification System', value: 200000 },
         { label: isEn ? 'Web Admin Dashboard' : 'Web Admin Dashboard', value: 500000 },
         { label: isEn ? 'Payment Link / Gateway' : 'Payment Link / Gateway', value: 350000 },
@@ -238,7 +238,7 @@ export default function PriceEstimator() {
               <rect x="5" y="2" width="14" height="20" rx="3" ry="3" />
               <line x1="12" y1="18" x2="12.01" y2="18" />
             </svg>
-            {isEn ? 'Mobile App Project' : 'Estimasi Aplikasi Mobile'}
+            {isEn ? 'Android App Project' : 'Estimasi Aplikasi Android'}
           </button>
         </div>
 

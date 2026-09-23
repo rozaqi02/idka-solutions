@@ -265,11 +265,11 @@ export default function Home() {
 
   usePageTitle({
     title: lang === 'en'
-      ? 'IDKA Solutions | Website & Mobile App Services for Business'
-      : 'IDKA Solutions | Jasa Website & Aplikasi Mobile untuk Bisnis',
+      ? 'IDKA Solutions | Solutions for Your Ideas'
+      : 'IDKA Solutions | Solusi Ide Kamu',
     description: lang === 'en'
-      ? 'IDKA Solutions helps SMEs, personal brands, and startups build modern websites and mobile apps (Android/iOS) that are functional and ready to support business growth.'
-      : 'IDKA Solutions membantu UMKM, personal brand, dan startup membangun website modern dan aplikasi mobile (Android/iOS) yang fungsional dan siap mendukung pertumbuhan bisnis.',
+      ? 'IDKA Solutions — Solutions for Your Ideas. Websites from IDR 489,000 and Android apps from IDR 1,189,000 for SMEs, professionals, and startups.'
+      : 'IDKA Solutions — Solusi Ide Kamu. Website mulai Rp 489.000 dan aplikasi Android mulai Rp 1.189.000 untuk UMKM, profesional, dan startup.',
     fullTitle: true,
     path: '/',
   })

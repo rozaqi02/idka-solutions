@@ -21,7 +21,7 @@ const BG = '#ede8f7';
 const packages = [
   {
     name: 'STARTER',
-    priceMain: 'Rp 300rb',
+    priceMain: 'Rp 489rb',
     priceSub: 'Mulai dari',
     tagline: 'Cocok untuk pemula',
     features: [

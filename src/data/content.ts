@@ -2,7 +2,7 @@
 
 export const company = {
   name: 'IDKA Solutions',
-  tagline: 'Solusi Website & Aplikasi Mobile untuk Bisnis',
+  tagline: 'Solusi Ide Kamu',
   description: 'Kami membantu UMKM, profesional, dan startup membangun website modern & aplikasi mobile (Android/iOS) yang fungsional dan siap mendukung pertumbuhan bisnis.',
   whatsapp: '6283136049987',
   email: 'idkasolutions@gmail.com',
@@ -71,7 +71,7 @@ export const packages = [
     id: 'starter',
     name: 'Starter',
     tagline: 'Untuk memulai kehadiran online',
-    price: 'Mulai Rp 300.000',
+    price: 'Mulai Rp 489.000',
     highlighted: false,
     features: [
       'Pengerjaan Cepat 3-5 Hari Kerja',
@@ -129,17 +129,17 @@ export const packages = [
 
 export const mobileAppPackage = {
   id: 'mobile_app',
-  name: 'Mobile App Development (Android & iOS)',
-  tagline: 'Solusi aplikasi mobile kustom dengan Flutter & React Native untuk operasional bisnis, CRM, kasir/POS, katalog digital, hingga MVP startup.',
-  price: 'Mulai Rp 1.599.000',
-  badge: 'Android & iOS',
+  name: 'Pengembangan Aplikasi Android',
+  tagline: 'Solusi aplikasi Android kustom dengan Flutter & React Native untuk operasional bisnis, CRM, kasir/POS, katalog digital, hingga MVP startup.',
+  price: 'Mulai Rp 1.189.000',
+  badge: 'Android',
   features: [
     'Pengerjaan 2-4 Minggu',
-    'Cross-Platform Android & iOS (Flutter / React Native)',
+    'Aplikasi Android (Flutter / React Native)',
     'Integrasi Database & API Backend',
     'Desain UI/UX Mobile Modern & Responsive',
     'Push Notification & Form/Katalog',
-    'Bantuan Build APK & Publikasi Store',
+    'Bantuan Build APK & Publikasi Google Play',
     'SSL & Keamanan Database',
     'Garansi Bebas Bug 30 Hari',
     'Gratis 3-5x Revisi Desain & Fitur',

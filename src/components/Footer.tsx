@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { company } from '../data/content'
+import { getLocalizedCompany } from '../data/getLocalizedData'
 import { useLanguage } from '../context/languageContextState'
 import { getT } from '../data/translations'
 import ScribbleUnderline from './ScribbleUnderline'
@@ -39,6 +40,7 @@ export default function Footer() {
               />
             </div>
 
+            <p className="footer__desc"><strong>{getLocalizedCompany(lang).tagline}</strong></p>
             <p className="footer__desc">{t.footer.desc}</p>
 
             <div className="footer__socials">

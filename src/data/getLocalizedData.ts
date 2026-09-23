@@ -5,7 +5,7 @@ export function getLocalizedCompany(lang: Lang) {
   if (lang === 'en') {
     return {
       ...company,
-      tagline: 'Website & Mobile App Solutions for Business',
+      tagline: 'Solutions for Your Ideas',
       description: 'We help SMEs, professionals, and startups build modern, functional websites & mobile apps (Android/iOS) ready to support business growth.',
       position: 'Trusted digital partner for your business website & mobile app needs.',
     }

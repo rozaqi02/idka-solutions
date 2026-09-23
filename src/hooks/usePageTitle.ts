@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 export const SITE_URL = 'https://idkasolutions.netlify.app'
 export const BASE_TITLE = 'IDKA Solutions'
 export const BASE_DESC =
-  'IDKA Solutions membantu UMKM, personal brand, dan startup membangun website modern dan aplikasi mobile (Android/iOS) yang fungsional dan siap mendukung pertumbuhan bisnis.'
-export const HOME_TITLE = 'IDKA Solutions | Jasa Website & Aplikasi Mobile untuk Bisnis'
+  'IDKA Solutions — Solusi Ide Kamu. Website mulai Rp 489.000 dan aplikasi Android mulai Rp 1.189.000 untuk UMKM, profesional, dan startup.'
+export const HOME_TITLE = 'IDKA Solutions | Solusi Ide Kamu'
 
 type MetaOptions = {
   /** Short page name, or full document title when `fullTitle` is true */

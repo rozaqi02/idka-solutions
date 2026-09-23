@@ -341,46 +341,46 @@ export default function Layanan() {
         </div>
       </section>
 
-      {/* 4.5. Section Khusus Aplikasi Mobile (Android & iOS) */}
+      {/* 4.5. Paket Aplikasi Android */}
       <section className="section layanan-mobile-app" aria-labelledby="mobile-app-heading">
         <div className="container">
           <div className="section-header reveal artistic-header">
-            <div className="section-tag doodle-tag"><span>Android &amp; iOS</span></div>
+            <div className="section-tag doodle-tag"><span>{mobileAppPackage.badge}</span></div>
             <h2 id="mobile-app-heading" className="section-title artistic-title">
-              {lang === 'en' ? 'Mobile App Development (Android & iOS)' : 'Pengembangan Aplikasi Mobile (Android & iOS)'}
+              {lang === 'en' ? 'Android App Development' : 'Pengembangan Aplikasi Android'}
               <ScribbleUnderline variant="zigzag" />
             </h2>
             <p className="section-subtitle artistic-subtitle">
               {lang === 'en'
-                ? 'High-performance cross-platform Flutter & React Native apps tailored for your business.'
-                : 'Solusi aplikasi mobile kustom dengan performa tinggi & desain UI/UX modern untuk bisnis Anda.'}
+                ? 'Custom Android apps with Flutter or React Native, tailored for your business.'
+                : 'Solusi aplikasi Android kustom dengan performa tinggi & desain UI/UX modern untuk bisnis Anda.'}
             </p>
           </div>
 
           <div className="art-card art-card--v2 art-card--featured reveal" style={{ padding: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
             <div className="mobile-app-showcase__inner" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'center' }}>
               <div className="mobile-app-showcase__info">
-                <HandDrawnBadge text="Android & iOS" popular shape="cloud" />
+                <HandDrawnBadge text={mobileAppPackage.badge} popular shape="cloud" />
                 <h3 className="art-card__title" style={{ fontSize: '1.6rem', marginTop: '0.75rem', marginBottom: '0.5rem' }}>
-                  {mobileAppPackage.name}
+                  {lang === 'en' ? 'Android App Development' : mobileAppPackage.name}
                 </h3>
                 <div className="package-art-card__price" style={{ fontSize: '1.8rem', color: '#5e17eb', marginBottom: '1rem', fontWeight: 900 }}>
                   {lang === 'en' ? t.layanan.pkg_mobile_app_price : mobileAppPackage.price}
                 </div>
                 <p className="art-card__desc" style={{ marginBottom: '1.5rem', lineHeight: '1.6', fontSize: '0.95rem' }}>
                   {lang === 'en'
-                    ? 'Custom Flutter / React Native cross-platform apps for business operations, CRM, POS, digital catalogs, and startup MVPs.'
+                    ? 'Custom Android apps with Flutter / React Native for business operations, CRM, POS, digital catalogs, and startup MVPs.'
                     : mobileAppPackage.tagline}
                 </p>
                 <div className="mobile-app-showcase__actions" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                   <NavLink to="/kontak" className="art-card__btn-doodle" style={{ background: '#5e17eb', color: '#ffffff' }}>
-                    <span>{lang === 'en' ? 'Consult Mobile App →' : 'Konsultasi Mobile App →'}</span>
+                    <span>{lang === 'en' ? 'Consult Android App →' : 'Konsultasi Aplikasi Android →'}</span>
                   </NavLink>
                   <a
                     href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(
                       lang === 'en'
-                        ? 'Hello IDKA Solutions, I want to consult about Mobile App Development (Android & iOS).'
-                        : 'Halo IDKA Solutions, saya ingin konsultasi mengenai Pengembangan Aplikasi Mobile (Android & iOS).'
+                        ? 'Hello IDKA Solutions, I want to consult about Android App Development.'
+                        : 'Halo IDKA Solutions, saya ingin konsultasi mengenai Pengembangan Aplikasi Android.'
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
