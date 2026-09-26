@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, type MouseEvent } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useLanguage } from '../context/languageContextState'
 import { getT } from '../data/translations'
@@ -79,6 +79,7 @@ function PortoImage({
 
 export default function Portofolio() {
   const [activeFilter, setActiveFilter] = useState('ALL')
+  const [pendingVisit, setPendingVisit] = useState<{ title: string; url: string } | null>(null)
   const { lang } = useLanguage()
   const t = getT(lang)
   const portfolio = getLocalizedPortfolio(lang)
@@ -87,6 +88,17 @@ export default function Portofolio() {
   useEffect(() => {
     setActiveFilter('ALL')
   }, [lang])
+
+  useEffect(() => {
+    if (!pendingVisit) return
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPendingVisit(null)
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [pendingVisit])
 
   const isAll =
     activeFilter === 'ALL' ||
@@ -161,13 +173,23 @@ export default function Portofolio() {
               const itemUrl = 'url' in item && item.url ? (item.url as string) : '#'
               const isApp =
                 item.category === 'Mobile App' || itemUrl.endsWith('.apk') || item.icon === 'smartphone'
+              const cardStyle = ['browser', 'editorial', 'frame'][i % 3]
+              const confirmVisit = (event: MouseEvent<HTMLAnchorElement>) => {
+                if (itemUrl === '#') {
+                  event.preventDefault()
+                  return
+                }
+                event.preventDefault()
+                setPendingVisit({ title: item.title, url: itemUrl })
+              }
               return (
               <a
                 key={item.id}
                 href={itemUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`porto-card art-card art-card--v${(i % 4) + 1} reveal${isApp ? ' porto-card--app' : ''}`}
+                onClick={confirmVisit}
+                className={`porto-card porto-card--${cardStyle} reveal${isApp ? ' porto-card--app' : ''}`}
                 role="listitem"
                 aria-label={`${item.title} - ${isApp ? (lang === 'en' ? 'download app' : 'unduh aplikasi') : (lang === 'en' ? 'open live website' : 'buka website live')}`}
               >
@@ -190,20 +212,6 @@ export default function Portofolio() {
                     )
                   ) : (
                   <div className="porto-card__browser">
-                    <div className="porto-card__browser-bar" aria-hidden="true">
-                      <div className="porto-card__browser-dots">
-                        <span className="dot--red" />
-                        <span className="dot--yellow" />
-                        <span className="dot--green" />
-                      </div>
-                      {itemUrl !== '#' ? (
-                        <div className="porto-card__browser-url-text">
-                          {itemUrl.replace('https://', '')}
-                        </div>
-                      ) : (
-                        <div className="porto-card__browser-url" />
-                      )}
-                    </div>
                     {'screenshot' in item && item.screenshot ? (
                       <PortoImage
                         src={item.screenshot as string}
@@ -258,6 +266,52 @@ export default function Portofolio() {
               )
             })}
           </div>
+
+          {pendingVisit && (
+            <div
+              className="porto-confirm-backdrop"
+              onMouseDown={(event) => {
+                if (event.target === event.currentTarget) setPendingVisit(null)
+              }}
+            >
+              <section
+                className="porto-confirm-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="porto-confirm-title"
+                aria-describedby="porto-confirm-description"
+              >
+                <h2 id="porto-confirm-title">
+                  {lang === 'en' ? 'Open this project?' : 'Buka proyek ini?'}
+                </h2>
+                <p id="porto-confirm-description">
+                  {lang === 'en'
+                    ? `You are about to open ${pendingVisit.title} in a new tab.`
+                    : `Anda akan membuka ${pendingVisit.title} di tab baru.`}
+                </p>
+                <div className="porto-confirm-actions">
+                  <button
+                    type="button"
+                    className="porto-confirm-cancel"
+                    onClick={() => setPendingVisit(null)}
+                    autoFocus
+                  >
+                    {lang === 'en' ? 'Cancel' : 'Batal'}
+                  </button>
+                  <button
+                    type="button"
+                    className="porto-confirm-continue"
+                    onClick={() => {
+                      window.open(pendingVisit.url, '_blank', 'noopener,noreferrer')
+                      setPendingVisit(null)
+                    }}
+                  >
+                    {lang === 'en' ? 'Continue' : 'Lanjutkan'}
+                  </button>
+                </div>
+              </section>
+            </div>
+          )}
 
           {filtered.length === 0 && (
             <div className="porto-empty" role="status">

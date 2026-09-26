@@ -61,14 +61,14 @@
 
 .porto-card {
   background: #ffffff;
-  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  border-radius: 8px;
   padding: 0;
   border: 2.5px solid #1e1b4b;
-  box-shadow: 6px 6px 0px #1e1b4b;
+  box-shadow: 7px 7px 0 #1e1b4b;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
   box-sizing: border-box;
   text-decoration: none;
@@ -76,9 +76,39 @@
   cursor: pointer;
 }
 
+/* Neobrutalist card variants: bold outlines, hard shadows, and restrained accent colors. */
+.porto-card--browser {
+  border-color: #1e1b4b;
+  box-shadow: 7px 7px 0 #5e17eb;
+}
+
+.porto-card--editorial {
+  border-radius: 3px;
+  background: #fffdf3;
+  box-shadow: 7px 7px 0 #f0b429;
+}
+
+.porto-card--frame {
+  border-radius: 14px 4px 14px 4px;
+  background: #f4fdf8;
+  box-shadow: 7px 7px 0 #059669;
+}
+
+.porto-card--frame .porto-card__visual {
+  padding: 10px 10px 0;
+  border-bottom: 2px solid #1e1b4b;
+  background: #f4fdf8;
+}
+
+.porto-card--frame .porto-img-wrap,
+.porto-card--frame .porto-card__browser-placeholder {
+  border: 2px solid #1e1b4b;
+  border-radius: 6px;
+}
+
 .porto-card:hover {
-  transform: translateY(-8px) rotate(0.5deg);
-  box-shadow: 12px 12px 0px #5e17eb;
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 10px 10px 0 #5e17eb;
 }
 
 .porto-card:focus-visible {
@@ -99,47 +129,6 @@
   display: flex;
   flex-direction: column;
   background: #ffffff;
-}
-
-.porto-card__browser-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  background: #fbf9f4;
-  border-bottom: 1.5px solid rgba(30, 27, 75, 0.15);
-}
-
-.porto-card__browser-dots {
-  display: flex;
-  gap: 5px;
-}
-
-.porto-card__browser-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: block;
-  border: 1px solid #1e1b4b;
-}
-
-.dot--red { background: #ff5f56; }
-.dot--yellow { background: #ffbd2e; }
-.dot--green { background: #27c93f; }
-
-.porto-card__browser-url-text {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #4b5563;
-  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, monospace;
-  background: #ffffff;
-  padding: 2px 10px;
-  border-radius: 255px;
-  border: 1px solid rgba(30, 27, 75, 0.15);
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .porto-img-wrap {
@@ -256,9 +245,118 @@
   transition: color 0.15s ease, gap 0.15s ease;
 }
 
+.porto-card .art-card__tag-doodle {
+  border-radius: 3px;
+  border: 1.5px solid #1e1b4b;
+  background: #ffffff;
+  box-shadow: 2px 2px 0 #1e1b4b;
+  color: #1e1b4b;
+}
+
+.porto-card .art-card__tag-bullet {
+  color: #5e17eb;
+}
+
+/* ===== ON-SITE PROJECT CONFIRMATION ===== */
+.porto-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(18, 16, 42, 0.58);
+  backdrop-filter: blur(4px);
+  animation: porto-confirm-fade-in 180ms ease-out both;
+}
+
+.porto-confirm-dialog {
+  width: min(100%, 440px);
+  padding: 28px;
+  border: 2px solid #1e1b4b;
+  border-radius: 24px;
+  background: #fbf9f4;
+  color: #1e1b4b;
+  box-shadow: 8px 8px 0 #5e17eb;
+  animation: porto-confirm-pop-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.porto-confirm-dialog h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.porto-confirm-dialog p {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.55;
+}
+
+.porto-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.porto-confirm-actions button {
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 2px solid #1e1b4b;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.porto-confirm-actions button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 #1e1b4b;
+}
+
+.porto-confirm-cancel {
+  background: #ffffff;
+  color: #1e1b4b;
+}
+
+.porto-confirm-continue {
+  background: #5e17eb;
+  color: #ffffff;
+}
+
+.porto-confirm-actions button:focus-visible {
+  outline: 3px solid #5e17eb;
+  outline-offset: 3px;
+}
+
+@keyframes porto-confirm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes porto-confirm-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-confirm-backdrop,
+  .porto-confirm-dialog {
+    animation: none;
+  }
+}
+
 .porto-card:hover .porto-card__action-link {
   color: #1e1b4b;
   gap: 10px;
+}
+
+.porto-card:hover .art-card__tag-doodle {
+  border-color: #1e1b4b;
+  background: #f3e8ff;
 }
 
 /* ===== CASE STUDY NOTE ===== */

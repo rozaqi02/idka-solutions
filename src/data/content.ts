@@ -211,7 +211,7 @@ export const portfolio = [
     title: 'Imzaqi Store',
     category: 'Aplikasi E-Commerce',
     period: 'Jan - Feb 2026',
-    screenshot: '/portfolio/imzaqi-store.webp?v=8',
+    screenshot: '/portfolio/imzaqi-store.webp?v=9',
     url: 'https://imzaqi.store',
     description: 'Platform e-commerce akun digital untuk pelajar Indonesia dengan pembayaran QRIS.',
     longDescription: 'Katalog 20+ produk, pencarian, dan alur pembelian singkat. Dilengkapi panel admin dan dukungan PWA.',

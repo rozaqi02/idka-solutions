@@ -18,7 +18,7 @@ export default function WordReveal({ children, className = '' }: WordRevealProps
           key={`${word}-${index}`}
           aria-hidden="true"
         >
-          {word}
+          {word}{' '}
         </span>
       ))}
     </span>

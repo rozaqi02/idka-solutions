@@ -1,14 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-function seed(value: string) {
-  const match = value.match(/^(\d+(?:\.\d+)?)(.*)$/)
-  if (!match) return value
-  return (match[1].includes('.') ? '0.0' : '0') + match[2]
-}
-
 export default function CountUp({ value, className }: { value: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const [shown, setShown] = useState(() => seed(value))
+  const [shown, setShown] = useState(value)
 
   useEffect(() => {
     const el = ref.current

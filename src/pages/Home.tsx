@@ -265,11 +265,11 @@ export default function Home() {
 
   usePageTitle({
     title: lang === 'en'
-      ? 'IDKA Solutions | Solutions for Your Ideas'
-      : 'IDKA Solutions | Solusi Ide Kamu',
+      ? 'Website Development for Small Businesses | IDKA Solutions'
+      : 'Jasa Pembuatan Website UMKM mulai Rp489.000 | IDKA Solutions',
     description: lang === 'en'
       ? 'IDKA Solutions — Solutions for Your Ideas. Websites from IDR 489,000 and Android apps from IDR 1,189,000 for SMEs, professionals, and startups.'
-      : 'IDKA Solutions — Solusi Ide Kamu. Website mulai Rp 489.000 dan aplikasi Android mulai Rp 1.189.000 untuk UMKM, profesional, dan startup.',
+      : 'Jasa buat web untuk UMKM dan bisnis: landing page, company profile, dan toko online mulai Rp489.000. Lihat portofolio dan diskusikan kebutuhan Anda dengan IDKA Solutions.',
     fullTitle: true,
     path: '/',
   })

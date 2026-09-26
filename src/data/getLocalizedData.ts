@@ -180,7 +180,7 @@ export function getLocalizedPortfolio(lang: Lang) {
         title: 'Imzaqi Store',
         category: 'E-Commerce App',
         period: 'Jan - Feb 2026',
-        screenshot: '/portfolio/imzaqi-store.webp?v=8',
+        screenshot: '/portfolio/imzaqi-store.webp?v=9',
         url: 'https://imzaqi.store',
         description: 'Digital account e-commerce platform for Indonesian students with QRIS payment integration.',
         longDescription: '20+ product catalog, search filtering, fast checkout, admin panel, and PWA offline support.',

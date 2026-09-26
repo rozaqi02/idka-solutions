@@ -6,7 +6,7 @@ const fs = require('fs');
 const OUT_DIR = path.join(__dirname, '..', 'public', 'portfolio');
 const URL = 'https://imzaqi.store';
 const NAME = 'imzaqi-store';
-const WAIT_MS = 900;
+const WAIT_MS = 6000;
 
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -22,43 +22,18 @@ async function main() {
 
   console.log(`Opening ${URL}...`);
   await page.goto(URL, { waitUntil: 'networkidle2', timeout: 60000 });
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    window.scrollTo(0, 0);
+  });
   console.log(`Waiting ${WAIT_MS}ms...`);
   await new Promise((r) => setTimeout(r, WAIT_MS));
 
-  // Dismiss flash-sale / promo modals if present
+  // Close any transient overlay without clicking unrelated page controls.
+  await page.keyboard.press('Escape');
   await page.evaluate(() => {
-    const candidates = Array.from(
-      document.querySelectorAll('button, [role="button"], a, span, div')
-    );
-    for (const el of candidates) {
-      const t = (el.textContent || '').trim().toLowerCase();
-      const aria = (el.getAttribute('aria-label') || '').toLowerCase();
-      if (
-        t === '×' ||
-        t === 'x' ||
-        t === 'nanti aja' ||
-        t.includes('tutup') ||
-        aria.includes('close') ||
-        aria.includes('tutup')
-      ) {
-        try {
-          el.click();
-        } catch {
-          /* ignore */
-        }
-      }
-    }
-    // common close icon buttons
-    document.querySelectorAll('[class*="close"], [class*="Close"]').forEach((el) => {
-      try {
-        el.click();
-      } catch {
-        /* ignore */
-      }
-    });
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
   });
-  await new Promise((r) => setTimeout(r, 600));
 
   await page.evaluate(async () => {
     await Promise.all(

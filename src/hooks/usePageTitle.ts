@@ -4,7 +4,7 @@ export const SITE_URL = 'https://idkasolutions.netlify.app'
 export const BASE_TITLE = 'IDKA Solutions'
 export const BASE_DESC =
   'IDKA Solutions — Solusi Ide Kamu. Website mulai Rp 489.000 dan aplikasi Android mulai Rp 1.189.000 untuk UMKM, profesional, dan startup.'
-export const HOME_TITLE = 'IDKA Solutions | Solusi Ide Kamu'
+export const HOME_TITLE = 'Jasa Pembuatan Website UMKM mulai Rp489.000 | IDKA Solutions'
 
 type MetaOptions = {
   /** Short page name, or full document title when `fullTitle` is true */

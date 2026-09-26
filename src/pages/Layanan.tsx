@@ -115,7 +115,7 @@ export default function Layanan() {
   const maintPkgs = [{ name: t.layanan.maint_name, price: t.layanan.maint_price, features: t.layanan.maint_features }]
 
   usePageTitle({
-    title: lang === 'en' ? 'Services' : 'Layanan',
+    title: lang === 'en' ? 'Website & Mobile App Development Services' : 'Jasa Pembuatan Website & Aplikasi Mobile',
     description: lang === 'en'
       ? 'Professional website and mobile app services: landing pages, company profiles, online stores, and Android/iOS apps. Transparent pricing, quality results.'
       : 'Jasa pembuatan website dan aplikasi mobile: landing page, company profile, toko online, dan aplikasi Android/iOS. Harga transparan, hasil berkualitas.',

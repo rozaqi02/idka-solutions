@@ -3,11 +3,11 @@
 :root {
   --motion-rise: 22px;
   --motion-rise-sm: 14px;
-  --motion-section: 1.6s ease;
-  --motion-item: 1.65s ease;
-  --motion-enter-transform: 1.85s;
-  --motion-doodle-loop: 8s;
-  --motion-stagger-step: 120ms;
+  --motion-section: 0.35s ease;
+  --motion-item: 0.38s ease;
+  --motion-enter-transform: 0.42s;
+  --motion-doodle-loop: 10s;
+  --motion-stagger-step: 60ms;
 }
 
 ::selection {
@@ -105,7 +105,7 @@ section[id],
 .section-reveal--3 {
   opacity: 0;
   transform: none;
-  transition: opacity 1.5s ease;
+  transition: opacity var(--motion-section);
 }
 
 .section-reveal.reveal--visible {
@@ -151,9 +151,9 @@ section[id],
 
 @keyframes doodleDrawLoop {
   0% { stroke-dashoffset: 900; opacity: 0; }
-  6% { opacity: 1; }
-  68%, 86% { stroke-dashoffset: 0; opacity: 1; }
-  97%, 100% { stroke-dashoffset: 900; opacity: 0; }
+  8% { opacity: 1; }
+  45%, 75% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 900; opacity: 0; }
 }
 
 /* Give every hero entrance more room to breathe. */

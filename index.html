@@ -6,17 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
 
     <!-- Primary SEO -->
-    <title>IDKA Solutions | Solusi Ide Kamu</title>
-    <meta name="description" content="IDKA Solutions — Solusi Ide Kamu. Website mulai Rp 489.000 dan aplikasi Android mulai Rp 1.189.000 untuk UMKM, profesional, dan startup." />
-    <meta name="keywords" content="jasa website, jasa pembuatan aplikasi mobile, buat aplikasi android, buat aplikasi ios, website bisnis, landing page, company profile, website UMKM, IDKA Solutions" />
+    <title>Jasa Pembuatan Website UMKM mulai Rp489.000 | IDKA Solutions</title>
+    <meta name="description" content="Jasa buat web untuk UMKM dan bisnis: landing page, company profile, dan toko online mulai Rp489.000. Lihat portofolio dan diskusikan kebutuhan Anda dengan IDKA Solutions." />
     <meta name="author" content="IDKA Solutions" />
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph (Facebook, WhatsApp, LinkedIn preview) -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://idkasolutions.netlify.app/" />
-    <meta property="og:title" content="IDKA Solutions | Solusi Ide Kamu" />
-    <meta property="og:description" content="IDKA Solutions — Solusi Ide Kamu. Website mulai Rp 489.000 dan aplikasi Android mulai Rp 1.189.000 untuk UMKM, profesional, dan startup." />
+    <meta property="og:title" content="Jasa Pembuatan Website UMKM mulai Rp489.000 | IDKA Solutions" />
+    <meta property="og:description" content="Jasa buat web untuk UMKM dan bisnis: landing page, company profile, dan toko online mulai Rp489.000. Lihat portofolio dan diskusikan kebutuhan Anda dengan IDKA Solutions." />
     <meta property="og:image" content="https://idkasolutions.netlify.app/logo-idka-solutions-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -26,8 +25,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="IDKA Solutions | Solusi Ide Kamu" />
-    <meta name="twitter:description" content="IDKA Solutions — Solusi Ide Kamu. Website mulai Rp 489.000 dan aplikasi Android mulai Rp 1.189.000 untuk UMKM, profesional, dan startup." />
+    <meta name="twitter:title" content="Jasa Pembuatan Website UMKM mulai Rp489.000 | IDKA Solutions" />
+    <meta name="twitter:description" content="Jasa buat web untuk UMKM dan bisnis: landing page, company profile, dan toko online mulai Rp489.000. Lihat portofolio dan diskusikan kebutuhan Anda dengan IDKA Solutions." />
     <meta name="twitter:image" content="https://idkasolutions.netlify.app/logo-idka-solutions-og.png" />
     <meta name="twitter:image:alt" content="IDKA Solutions — Jasa Website &amp; Aplikasi Mobile" />
 
@@ -46,14 +45,15 @@
     />
   </head>
   <body>
-    <!-- Schema.org ProfessionalService structured data -->
+    <!-- Online service business: do not claim a physical business address. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": "Organization",
+      "@id": "https://idkasolutions.netlify.app/#organization",
       "name": "IDKA Solutions",
       "slogan": "Solusi Ide Kamu",
-      "description": "IDKA Solutions — Solusi Ide Kamu. Website mulai Rp 489.000 dan aplikasi Android mulai Rp 1.189.000 untuk UMKM, profesional, dan startup.",
+      "description": "Jasa buat web untuk UMKM dan bisnis: landing page, company profile, dan toko online mulai Rp489.000. Lihat portofolio dan diskusikan kebutuhan Anda dengan IDKA Solutions.",
       "url": "https://idkasolutions.netlify.app/",
       "logo": "https://idkasolutions.netlify.app/logo-idka-solutions.png",
       "image": "https://idkasolutions.netlify.app/logo-idka-solutions-og.png",
@@ -66,11 +66,32 @@
       "sameAs": [
         "https://www.instagram.com/idkasolutions/"
       ],
-      "priceRange": "Rp 489.000 - Rp 5.000.000",
-      "currenciesAccepted": "IDR",
-      "paymentAccepted": "Bank Transfer, QRIS, E-Wallet",
       "areaServed": "ID",
-      "serviceType": ["Web Design", "Web Development", "Landing Page", "Company Profile Website", "Mobile App Development", "Android App Development", "iOS App Development"]
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Layanan IDKA Solutions",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Jasa pembuatan website",
+              "serviceType": "Landing page, company profile, dan toko online",
+              "url": "https://idkasolutions.netlify.app/layanan",
+              "provider": { "@id": "https://idkasolutions.netlify.app/#organization" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Jasa pembuatan aplikasi mobile",
+              "url": "https://idkasolutions.netlify.app/layanan#aplikasi-mobile",
+              "provider": { "@id": "https://idkasolutions.netlify.app/#organization" }
+            }
+          }
+        ]
+      }
     }
     </script>
     <div id="root"></div>

@@ -17,7 +17,7 @@ Website company profile **IDKA Solutions**: jasa pembuatan website profesional u
 | Command | Deskripsi |
 |---------|-----------|
 | `npm run dev` | Dev server lokal |
-| `npm run build` | Typecheck + production build ke `dist/` |
+| `npm run build` | Typecheck + production build + prerender HTML per halaman ke `dist/` |
 | `npm run preview` | Preview build production |
 | `npm run lint` | Jalankan Oxlint |
 | `npm run typecheck` | TypeScript project references check |

@@ -103,12 +103,11 @@ function AnimatedRoutes({ addToast }: { addToast: (msg: string, type?: 'success'
   )
 }
 
-function App() {
+export function AppContent() {
   const { toasts, addToast, removeToast } = useToast()
 
   return (
     <LanguageProvider>
-      <BrowserRouter>
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', width: '100%' }}>
           <a href="#main-content" className="skip-link">
             Skip to content
@@ -123,9 +122,12 @@ function App() {
           <ScrollToTop />
           <ToastContainer toasts={toasts} onRemove={removeToast} />
         </div>
-      </BrowserRouter>
     </LanguageProvider>
   )
+}
+
+function App() {
+  return <BrowserRouter><AppContent /></BrowserRouter>
 }
 
 export default App

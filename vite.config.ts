@@ -7,8 +7,14 @@ const SITE_URL = 'https://idkasolutions.netlify.app'
 
 const routeMetadata = [
   {
+    path: '404',
+    title: 'Halaman Tidak Ditemukan | IDKA Solutions',
+    description: 'Halaman tidak ditemukan. Jelajahi layanan dan portofolio IDKA Solutions.',
+    robots: 'noindex, follow',
+  },
+  {
     path: 'layanan',
-    title: 'Layanan Website & Aplikasi Mobile | IDKA Solutions',
+    title: 'Jasa Pembuatan Website & Aplikasi Mobile | IDKA Solutions',
     description: 'Pilih layanan website bisnis, landing page, toko online, sistem kustom, aplikasi mobile, dan maintenance dari IDKA Solutions.',
   },
   {
@@ -105,5 +111,6 @@ function trimDeploymentAssets() {
 
 // https://vite.dev/config/
 export default defineConfig({
+  build: { manifest: true },
   plugins: [react(), trimDeploymentAssets()],
 })

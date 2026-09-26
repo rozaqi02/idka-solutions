@@ -68,7 +68,9 @@ export function useScrollReveal(options: Options = {}) {
     const doodleObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          entry.target.classList.toggle('doodle-in-view', entry.isIntersecting)
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('doodle-in-view')
+          doodleObserver.unobserve(entry.target)
         })
       },
       { threshold: 0.05, rootMargin: '0px' },

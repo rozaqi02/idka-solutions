@@ -449,7 +449,7 @@ const en: Translations = {
     portfolio: 'Portfolio',
     about: 'About',
     contact: 'Contact',
-    cta: 'Free Consultation',
+    cta: 'Contact Us',
     sidebarTagline: 'Solutions for Your Ideas',
     mobileMenuLabel: 'Navigation menu',
     closeMenu: 'Close menu',
@@ -481,11 +481,11 @@ const en: Translations = {
 
   home: {
     heroEyebrow: 'Website & Mobile App Studio',
-    heroTitle: 'IDKA Solutions.',
-    heroTitleAccent: 'Solutions for Your Ideas.',
+    heroTitle: 'Websites & Apps',
+    heroTitleAccent: 'for Your Business.',
     heroSubtitle: 'All your business digital needs — from landing pages, online stores, to custom Android & iOS apps.',
     heroSubtitleBold: 'All digital needs, in one clear step.',
-    heroCta1: 'Free Consultation',
+    heroCta1: 'Contact Us',
     heroCta2: 'View All Services',
     heroProof: 'Free initial consultation · 1–3 hour response · Structured project brief',
 
@@ -570,7 +570,7 @@ const en: Translations = {
     pricingSectionSubtitle: 'One-time payment (not a monthly subscription). Scope and revisions agreed upfront.',
     pricingChoose: 'Choose Package',
 
-    ctaSectionTag: 'Free Consultation',
+    ctaSectionTag: 'Contact Us',
     ctaSectionTitle: 'Ready to Start Your Website or Mobile App?',
     ctaSectionSubtitle: 'Free initial discussion with no commitment. IDKA Solutions is ready to help design the right website or mobile app for your business.',
     ctaWhatsApp: 'Chat WhatsApp',
@@ -820,11 +820,11 @@ const en: Translations = {
     techTitle: 'Our Tech Stack',
     techSubtitle: 'We use proven modern technologies to deliver fast, reliable, and scalable products.',
 
-    ctaTag: 'Free Consultation',
+    ctaTag: 'Contact Us',
     ctaTitle: 'Ready to Build Something Together?',
     ctaSubtitle: 'Tell us your business needs. IDKA Solutions team is ready to help you build the right digital presence.',
     ctaBtn: 'Start a Project',
-    ctaConsult: 'Free Consultation',
+    ctaConsult: 'Contact Us',
   },
 
   kontak: {
@@ -957,7 +957,7 @@ const id: Translations = {
     portfolio: 'Portofolio',
     about: 'Tentang',
     contact: 'Kontak',
-    cta: 'Konsultasi Gratis',
+    cta: 'Hubungi Kami',
     sidebarTagline: 'Solusi Ide Kamu',
     mobileMenuLabel: 'Menu navigasi',
     closeMenu: 'Tutup menu',
@@ -989,11 +989,11 @@ const id: Translations = {
 
   home: {
     heroEyebrow: 'Website & Mobile App Studio',
-    heroTitle: 'IDKA Solutions.',
-    heroTitleAccent: 'Solusi Ide Kamu.',
-    heroSubtitle: 'Segala kebutuhan digital bisnis Anda — dari landing page, toko online, hingga aplikasi Android & iOS kustom.',
+    heroTitle: 'Jasa Pembuatan Website',
+    heroTitleAccent: '& Aplikasi Bisnis.',
+    heroSubtitle: 'IDKA Solutions membantu UMKM, profesional, dan startup membuat landing page, company profile, toko online, serta aplikasi mobile sesuai kebutuhan bisnis.',
     heroSubtitleBold: 'Semua kebutuhan digital, dalam satu langkah yang jelas.',
-    heroCta1: 'Konsultasi Gratis',
+    heroCta1: 'Hubungi Kami',
     heroCta2: 'Lihat Semua Layanan',
     heroProof: 'Konsultasi awal gratis · Respon 1-3 jam kerja · Brief proyek terarah',
 
@@ -1078,7 +1078,7 @@ const id: Translations = {
     pricingSectionSubtitle: 'Harga sekali bayar (bukan langganan bulanan). Scope dan revisi disepakati di awal.',
     pricingChoose: 'Pilih Paket',
 
-    ctaSectionTag: 'Konsultasi Gratis',
+    ctaSectionTag: 'Hubungi Kami',
     ctaSectionTitle: 'Siap Mulai Website atau Aplikasi Bisnis Anda?',
     ctaSectionSubtitle: 'Diskusi awal gratis dan tanpa komitmen. Tim IDKA Solutions siap membantu merancang website atau aplikasi mobile yang tepat untuk bisnis Anda.',
     ctaWhatsApp: 'Chat WhatsApp',
@@ -1088,7 +1088,7 @@ const id: Translations = {
 
   layanan: {
     heroEyebrow: 'Layanan IDKA Solutions',
-    heroTitle: 'Website & Aplikasi Mobile',
+    heroTitle: 'Jasa Website & Aplikasi Mobile',
     heroTitleAccent: 'untuk Berbagai Kebutuhan Bisnis.',
     heroSubtitle: 'Untuk UMKM, profesional, dan startup — dari landing page, toko online, hingga aplikasi Android & iOS kustom.',
     heroSubtitleBold: 'Semua kebutuhan digital, dalam satu langkah yang jelas.',
@@ -1328,11 +1328,11 @@ const id: Translations = {
     techTitle: 'Tech Stack Kami',
     techSubtitle: 'Kami menggunakan teknologi modern yang telah terbukti untuk menghasilkan produk yang cepat, handal, dan skalabel.',
 
-    ctaTag: 'Konsultasi Gratis',
+    ctaTag: 'Hubungi Kami',
     ctaTitle: 'Siap Membangun Sesuatu Bersama?',
     ctaSubtitle: 'Ceritakan kebutuhan bisnis Anda. Tim IDKA Solutions siap membantu Anda membangun kehadiran digital yang tepat.',
     ctaBtn: 'Mulai Proyek',
-    ctaConsult: 'Konsultasi Gratis',
+    ctaConsult: 'Hubungi Kami',
   },
 
   kontak: {

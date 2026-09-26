@@ -610,6 +610,21 @@ ul, ol {
   box-shadow: none;
 }
 
+/* Keep prerendered content readable before JavaScript starts, including without JS. */
+html:not(.app-ready) .reveal,
+html:not(.app-ready) .reveal--left,
+html:not(.app-ready) .reveal--right,
+html:not(.app-ready) .reveal--scale,
+html:not(.app-ready) .hero-in__item,
+html:not(.app-ready) .word-reveal__word,
+html:not(.app-ready) .porto-card__screenshot {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
 /* ===== SCROLL REVEAL ===== */
 .reveal {
   opacity: 0;
@@ -659,7 +674,7 @@ ul, ol {
 .section-reveal {
   opacity: 0;
   transform: none;
-  transition: opacity .55s ease-out;
+  transition: opacity .32s ease-out;
 }
 .section-reveal--1,
 .section-reveal--2,
@@ -707,7 +722,7 @@ ul, ol {
   .section-reveal--2,
   .section-reveal--3 {
     transform: none;
-    transition-duration: .45s;
+    transition-duration: .32s;
   }
 
   .hero__float {
