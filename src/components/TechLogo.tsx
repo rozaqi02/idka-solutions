@@ -133,6 +133,15 @@ export function TechLogo({ name, className = '', size = 18 }: TechLogoProps) {
     )
   }
 
+  // Laravel
+  if (normalized.includes('laravel')) {
+    return (
+      <svg style={style} className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M23.6 6.2l-3.9-2.2a.7.7 0 00-.7 0l-3.9 2.2a.7.7 0 00-.3.6v4.3l-3.6 2.1V5.6a.7.7 0 00-.3-.6L6.9 2.8a.7.7 0 00-.7 0L2.3 5a.7.7 0 00-.3.6v10.2c0 .2.1.5.3.6l7.8 4.5a.7.7 0 00.7 0l7.8-4.5c.2-.1.3-.4.3-.6v-4.2l4.7-2.7c.2-.1.4-.4.4-.6V6.8c0-.2-.2-.5-.4-.6z" fill="#FF2D20"/>
+      </svg>
+    )
+  }
+
   // Tailwind
   if (normalized.includes('tailwind')) {
     return (

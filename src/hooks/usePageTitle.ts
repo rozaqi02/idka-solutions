@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-export const SITE_URL = 'https://idkasolutions.netlify.app'
+export const SITE_URL = 'https://idka-solutions.web.id'
 export const BASE_TITLE = 'IDKA Solutions'
 export const BASE_DESC =
   'IDKA Solutions — Solusi Ide Kamu. Website mulai Rp 489.000 dan aplikasi Android mulai Rp 1.189.000 untuk UMKM, profesional, dan startup.'

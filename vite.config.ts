@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const SITE_URL = 'https://idkasolutions.netlify.app'
+const SITE_URL = 'https://idka-solutions.web.id'
 
 const routeMetadata = [
   {

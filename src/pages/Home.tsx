@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react'
+import { useState, useCallback } from 'react'
 import { NavLink } from 'react-router-dom'
 import { company } from '../data/content'
 import { useLanguage } from '../context/languageContextState'
@@ -167,53 +167,59 @@ function PortfolioPreviewCard({ item, delay }: { item: PortfolioItem; delay: num
   )
 }
 
-/* ─── Hero Value Icons (doodle style) ──────────────────────────────────── */
-function HeroValueIcons() {
-  const [activeId, setActiveId] = useState<string | null>(null)
-  const rowRef = useRef<HTMLDivElement>(null)
-  const { lang } = useLanguage()
-  const t = getT(lang)
-
-  const VALUE_ITEMS = [
-    { id: 'online', label: t.home.valueOnlineLabel, detail: t.home.valueOnlineDetail },
-    { id: 'chat', label: t.home.valueChatLabel, detail: t.home.valueChatDetail },
-    { id: 'trust', label: t.home.valueTrustLabel, detail: t.home.valueTrustDetail },
-    { id: 'growth', label: t.home.valueGrowthLabel, detail: t.home.valueGrowthDetail },
-    { id: 'mobile', label: t.home.valueMobileLabel, detail: t.home.valueMobileDetail },
-    { id: 'fast', label: t.home.valueFastLabel, detail: t.home.valueFastDetail },
-  ]
-
-  useEffect(() => {
-    if (!activeId) return
-    const onPointerDown = (e: PointerEvent) => {
-      if (!rowRef.current?.contains(e.target as Node)) setActiveId(null)
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    return () => document.removeEventListener('pointerdown', onPointerDown)
-  }, [activeId])
+/* ─── Hero Live Portfolio Showcase (Above the Fold) ───────────────────── */
+function HeroShowcase({ items, lang }: { items: PortfolioItem[]; lang: string }) {
+  const featured = items.filter((p) => p.url && p.url.startsWith('http')).slice(0, 3)
+  const [activeIdx, setActiveIdx] = useState(0)
+  const current = featured[activeIdx] ?? featured[0]
+  if (!current) return null
 
   return (
-    <div ref={rowRef} className="home-value-row hero-in__item hero-in__item--sub" role="list" aria-label={t.home.valueAriaLabel}>
-      {VALUE_ITEMS.map((item) => {
-        const open = activeId === item.id
-        return (
-          <div key={item.id} className={`home-value-chip${open ? ' home-value-chip--open' : ''}`} role="listitem">
-            <button
-              type="button"
-              className="home-value-chip__btn art-card__tag-doodle"
-              aria-label={item.label}
-              aria-expanded={open}
-              onClick={() => setActiveId((prev) => (prev === item.id ? null : item.id))}
-              onFocus={() => setActiveId(item.id)}
-              onBlur={() => setActiveId(null)}
-            >
-              <span className="art-card__tag-bullet">•</span>
-              <span>{item.label}</span>
-            </button>
-            {open && <div className="home-value-chip__popover">{item.detail}</div>}
+    <div className="sp-hero-showcase hero-in__item hero-in__item--visual">
+      <div className="sp-hero-showcase__tabs" role="tablist" aria-label={lang === 'en' ? 'Featured client projects' : 'Contoh proyek klien'}>
+        {featured.map((proj, idx) => (
+          <button
+            key={proj.id}
+            type="button"
+            role="tab"
+            aria-selected={idx === activeIdx}
+            className={`sp-hero-showcase__tab${idx === activeIdx ? ' sp-hero-showcase__tab--active' : ''}`}
+            onClick={() => setActiveIdx(idx)}
+          >
+            <span>{proj.title}</span>
+            <span className="sp-hero-showcase__tab-cat">{proj.category}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="sp-hero-showcase__frame">
+        <div className="sp-hero-showcase__chrome">
+          <div className="sp-hero-showcase__dots" aria-hidden="true">
+            <span /><span /><span />
           </div>
-        )
-      })}
+          <div className="sp-hero-showcase__url">{current.url.replace('https://', '')}</div>
+          <a
+            href={current.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sp-hero-showcase__visit"
+          >
+            {lang === 'en' ? 'Open live ↗' : 'Buka live ↗'}
+          </a>
+        </div>
+        <div className="sp-hero-showcase__viewport">
+          <img
+            src={current.screenshot}
+            alt={`Preview ${current.title}`}
+            className="sp-hero-showcase__img"
+            width={1040}
+            height={585}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
+      </div>
     </div>
   )
 }
@@ -356,31 +362,27 @@ export default function Home() {
               <strong className="apple-text-bold">{t.home.heroSubtitleBold}</strong>
             </p>
 
-            <HeroValueIcons />
-
-            <div className="apple-hero__actions hero-in__item hero-in__item--actions" style={{ marginTop: '1.5rem' }}>
+            <div className="apple-hero__actions hero-in__item hero-in__item--actions" style={{ marginTop: '0.5rem' }}>
               <a
                 href={WA_HERO}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="art-card__btn-doodle"
+                className="art-card__btn-doodle sp-btn--primary"
               >
                 <span>{t.home.heroCta1}</span>
-                <svg className="art-card__btn-arrow" width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M 2 7 Q 10 3, 18 7 M 15 2 L 21 7 L 15 12" />
+                <svg className="art-card__btn-arrow" width="18" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M 2 7 L 20 7 M 15 2 L 21 7 L 15 12" />
                 </svg>
               </a>
               <NavLink to="/layanan" className="art-card__btn-doodle">
                 <span>{t.home.heroCta2}</span>
-                <svg className="art-card__btn-arrow" width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M 2 7 Q 10 3, 18 7 M 15 2 L 21 7 L 15 12" />
-                </svg>
               </NavLink>
             </div>
-            <p className="apple-hero__proof hero-in__item" style={{ marginTop: '1.25rem' }}>
+            <p className="sp-hero-proof-bar hero-in__item">
               {t.home.heroProof}
             </p>
           </div>
+          <HeroShowcase items={portfolio} lang={lang} />
         </div>
       </section>
 
@@ -581,7 +583,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <div className="art-card__footer">
-                  <NavLink to="/kontak" className="art-card__btn-doodle">
+                  <NavLink to={`/kontak?paket=${pkg.id}`} className="art-card__btn-doodle">
                     <span>{t.home.pricingChoose}</span>
                     <svg className="art-card__btn-arrow" width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M 2 7 Q 10 3, 18 7 M 15 2 L 21 7 L 15 12" />
@@ -597,7 +599,7 @@ export default function Home() {
       {/* 8. Final CTA Banner — Kiblat Layanan.tsx */}
       <section className="section section--tint layanan-artistic-section" aria-labelledby="cta-heading">
         <div className="container">
-          <div className="art-card art-card--v1 art-card--featured reveal" style={{ textAlign: 'center', padding: '3.5rem 2rem' }}>
+          <div className="art-card sp-cta-dark reveal">
             <div className="section-tag doodle-tag" style={{ marginBottom: '1.25rem' }}>
               <span>{t.home.ctaSectionTag}</span>
             </div>
@@ -613,18 +615,15 @@ export default function Home() {
                 href={WA_CTA}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="art-card__btn-doodle"
+                className="art-card__btn-doodle sp-btn--primary"
               >
                 <span>{t.home.ctaWhatsApp}</span>
-                <svg className="art-card__btn-arrow" width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M 2 7 Q 10 3, 18 7 M 15 2 L 21 7 L 15 12" />
+                <svg className="art-card__btn-arrow" width="18" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M 2 7 L 20 7 M 15 2 L 21 7 L 15 12" />
                 </svg>
               </a>
-              <NavLink to="/kontak" className="art-card__btn-doodle">
+              <NavLink to="/kontak" className="art-card__btn-doodle sp-btn--ghost-dark">
                 <span>{t.home.ctaBrief}</span>
-                <svg className="art-card__btn-arrow" width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M 2 7 Q 10 3, 18 7 M 15 2 L 21 7 L 15 12" />
-                </svg>
               </NavLink>
             </div>
             <p className="apple-hero__proof" style={{ marginTop: '1.25rem' }}>

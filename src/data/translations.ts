@@ -728,16 +728,16 @@ const en: Translations = {
 
     faq: [
       {
-        question: 'Does IDKA Solutions handle Mobile App development (Android & iOS)?',
-        answer: 'Yes! We provide Android & iOS mobile app development (Flutter / React Native) for business operations, CRM, POS, digital catalog, and startup MVPs.',
+        question: 'Does IDKA Solutions handle Mobile App development?',
+        answer: 'Yes! Our primary focus is custom Android apps (Flutter / React Native) for business operations, CRM, POS, digital catalogs, and startup MVPs, with iOS available per project scope.',
       },
       {
         question: 'How long does website & mobile app development take?',
-        answer: 'Starter website: 3–5 business days. Business: 7–14 days. Premium: 14–21 days. Mobile apps range from 2–4 weeks depending on feature complexity.',
+        answer: 'Starter website: 3–5 business days. Business: 7–10 business days. Premium: 14–21 business days. Android apps range from 2–4 weeks depending on feature complexity.',
       },
       {
         question: 'How many revisions are included?',
-        answer: 'Starter: 1–2 times. Business: 2–3 times. Premium & Mobile App: more flexible. Revisions beyond the quota are charged additionally.',
+        answer: 'Starter: 3–5 design revisions. Business: 6–9 revisions. Android App: 3–5 design & feature revisions. Premium: until approved within the agreed scope.',
       },
       {
         question: 'Does the client need to prepare content?',
@@ -1236,16 +1236,16 @@ const id: Translations = {
 
     faq: [
       {
-        question: 'Apakah IDKA Solutions melayani pembuatan Aplikasi Mobile (Android & iOS)?',
-        answer: 'Ya! Kami melayani pembuatan aplikasi mobile Android & iOS (Flutter / React Native) untuk operasional bisnis, CRM, kasir/POS, katalog digital, hingga MVP startup.',
+        question: 'Apakah IDKA Solutions melayani pembuatan Aplikasi Mobile?',
+        answer: 'Ya! Fokus utama kami adalah aplikasi Android kustom (Flutter / React Native) untuk operasional bisnis, CRM, kasir/POS, katalog digital, hingga MVP startup, dengan opsi versi iOS sesuai kebutuhan proyek.',
       },
       {
         question: 'Berapa lama pengerjaan website & aplikasi mobile?',
-        answer: 'Website Starter 3-5 hari kerja, Business 7-14 hari, Premium 14-21 hari. Untuk Aplikasi Mobile berkisar 2-4 minggu tergantung kompleksitas fitur.',
+        answer: 'Website Starter 3-5 hari kerja, Business 7-10 hari kerja, Premium 14-21 hari kerja. Untuk Aplikasi Android berkisar 2-4 minggu tergantung kompleksitas fitur.',
       },
       {
         question: 'Berapa kali revisi?',
-        answer: 'Starter 1-2 kali, Business 2-3 kali, Premium & Mobile App lebih fleksibel. Revisi di luar kuota dikenakan biaya.',
+        answer: 'Starter 3-5x revisi desain, Business 6-9x revisi, Aplikasi Android 3-5x revisi desain & fitur, dan Premium sampai disetujui dalam scope yang disepakati. Revisi di luar scope disepakati terpisah.',
       },
       {
         question: 'Apakah konten harus disiapkan sendiri?',

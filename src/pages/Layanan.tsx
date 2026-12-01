@@ -310,7 +310,7 @@ export default function Layanan() {
                 </ul>
                 <div className="art-card__footer">
                   <NavLink
-                    to="/kontak"
+                    to={`/kontak?paket=${pkg.id}`}
                     className="art-card__btn-doodle"
                   >
                     <span>{pkg.cta}</span>
@@ -373,7 +373,7 @@ export default function Layanan() {
                     : mobileAppPackage.tagline}
                 </p>
                 <div className="mobile-app-showcase__actions" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                  <NavLink to="/kontak" className="art-card__btn-doodle" style={{ background: '#5e17eb', color: '#ffffff' }}>
+                  <NavLink to="/kontak?paket=mobile_app" className="art-card__btn-doodle" style={{ background: '#5e17eb', color: '#ffffff' }}>
                     <span>{lang === 'en' ? 'Consult Android App →' : 'Konsultasi Aplikasi Android →'}</span>
                   </NavLink>
                   <a

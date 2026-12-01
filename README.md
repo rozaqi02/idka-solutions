@@ -2,7 +2,7 @@
 
 Website company profile **IDKA Solutions**: jasa pembuatan website profesional untuk UMKM, freelancer, kreator, dan startup di Indonesia.
 
-**Live:** https://idkasolutions.netlify.app
+**Live:** https://idka-solutions.web.id
 
 ## Stack
 
@@ -10,7 +10,7 @@ Website company profile **IDKA Solutions**: jasa pembuatan website profesional u
 - Vite 8
 - React Router 6
 - Oxlint
-- Deploy: Netlify (SPA)
+- Deploy: Vercel (HTML prerender + React)
 
 ## Scripts
 
@@ -51,23 +51,29 @@ Update nomor WhatsApp, email, Instagram di objek `company`.
 
 Canonical, Open Graph, Twitter, `robots.txt`, dan `sitemap.xml` saat ini mengarah ke:
 
-`https://idkasolutions.netlify.app`
+`https://idka-solutions.web.id`
 
 Saat pindah ke domain custom, update:
 
 1. `index.html` (canonical, og:url, og:image, JSON-LD)
 2. `src/hooks/usePageTitle.ts` → konstanta `SITE_URL`
-3. `public/robots.txt`
-4. `public/sitemap.xml`
-5. Redirect 301 netlify.app → domain custom di Netlify
+3. `vite.config.ts` → konstanta `SITE_URL` untuk HTML setiap halaman
+4. `public/robots.txt` dan `public/sitemap.xml`
+5. `scripts/check-seo.mjs` dan dokumentasi domain
+6. Jika domain lama masih dikelola, atur redirect permanen ke domain baru
+
+Panduan deploy dan Google Search Console: [docs/seo.md](docs/seo.md).
 
 ## Netlify Forms
 
-Form brief klien (`name="brief-klien"`) terdaftar lewat form tersembunyi di `index.html` (agar terdeteksi di SPA). Submit utama tetap via WhatsApp; Netlify Forms sebagai backup.
+Form brief klien (`name="brief-klien"`) masih memiliki markup registrasi Netlify dari hosting sebelumnya. Submit utama via WhatsApp; Netlify Forms tidak diproses otomatis oleh Vercel.
 
 ## Deploy
 
-Build command: `npm run build`  
-Publish directory: `dist`  
+- Framework preset: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
 
-Dikonfigurasi di `netlify.toml` (headers keamanan, cache assets, SPA fallback).
+Dikonfigurasi di `vercel.json` (`cleanUrls`). Push ke production branch
+repository yang terhubung untuk menerbitkan perubahan melalui Vercel.
+Konfigurasi `netlify.toml` adalah konfigurasi hosting sebelumnya.

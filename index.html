@@ -13,10 +13,10 @@
 
     <!-- Open Graph (Facebook, WhatsApp, LinkedIn preview) -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://idkasolutions.netlify.app/" />
+    <meta property="og:url" content="https://idka-solutions.web.id/" />
     <meta property="og:title" content="Jasa Pembuatan Website UMKM mulai Rp489.000 | IDKA Solutions" />
     <meta property="og:description" content="Jasa buat web untuk UMKM dan bisnis: landing page, company profile, dan toko online mulai Rp489.000. Lihat portofolio dan diskusikan kebutuhan Anda dengan IDKA Solutions." />
-    <meta property="og:image" content="https://idkasolutions.netlify.app/logo-idka-solutions-og.png" />
+    <meta property="og:image" content="https://idka-solutions.web.id/logo-idka-solutions-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="IDKA Solutions — Jasa Website &amp; Aplikasi Mobile" />
@@ -27,20 +27,20 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jasa Pembuatan Website UMKM mulai Rp489.000 | IDKA Solutions" />
     <meta name="twitter:description" content="Jasa buat web untuk UMKM dan bisnis: landing page, company profile, dan toko online mulai Rp489.000. Lihat portofolio dan diskusikan kebutuhan Anda dengan IDKA Solutions." />
-    <meta name="twitter:image" content="https://idkasolutions.netlify.app/logo-idka-solutions-og.png" />
+    <meta name="twitter:image" content="https://idka-solutions.web.id/logo-idka-solutions-og.png" />
     <meta name="twitter:image:alt" content="IDKA Solutions — Jasa Website &amp; Aplikasi Mobile" />
 
     <!-- Theme color (browser UI) -->
-    <meta name="theme-color" content="#f2eee7" />
+    <meta name="theme-color" content="#ffffff" />
 
-    <!-- Canonical — update ke domain custom jika sudah pindah dari netlify.app -->
-    <link rel="canonical" href="https://idkasolutions.netlify.app/" />
+    <!-- Canonical — domain produksi utama di Vercel -->
+    <link rel="canonical" href="https://idka-solutions.web.id/" />
 
     <!-- Google Fonts (Plus Jakarta Sans + Inter for Enterprise Corporate Aesthetic) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -50,13 +50,13 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "@id": "https://idkasolutions.netlify.app/#organization",
+      "@id": "https://idka-solutions.web.id/#organization",
       "name": "IDKA Solutions",
       "slogan": "Solusi Ide Kamu",
       "description": "Jasa buat web untuk UMKM dan bisnis: landing page, company profile, dan toko online mulai Rp489.000. Lihat portofolio dan diskusikan kebutuhan Anda dengan IDKA Solutions.",
-      "url": "https://idkasolutions.netlify.app/",
-      "logo": "https://idkasolutions.netlify.app/logo-idka-solutions.png",
-      "image": "https://idkasolutions.netlify.app/logo-idka-solutions-og.png",
+      "url": "https://idka-solutions.web.id/",
+      "logo": "https://idka-solutions.web.id/logo-idka-solutions.png",
+      "image": "https://idka-solutions.web.id/logo-idka-solutions-og.png",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+6283136049987",
@@ -77,8 +77,8 @@
               "@type": "Service",
               "name": "Jasa pembuatan website",
               "serviceType": "Landing page, company profile, dan toko online",
-              "url": "https://idkasolutions.netlify.app/layanan",
-              "provider": { "@id": "https://idkasolutions.netlify.app/#organization" }
+              "url": "https://idka-solutions.web.id/layanan",
+              "provider": { "@id": "https://idka-solutions.web.id/#organization" }
             }
           },
           {
@@ -86,8 +86,8 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Jasa pembuatan aplikasi mobile",
-              "url": "https://idkasolutions.netlify.app/layanan#aplikasi-mobile",
-              "provider": { "@id": "https://idkasolutions.netlify.app/#organization" }
+              "url": "https://idka-solutions.web.id/layanan#aplikasi-mobile",
+              "provider": { "@id": "https://idka-solutions.web.id/#organization" }
             }
           }
         ]
@@ -95,28 +95,6 @@
     }
     </script>
     <div id="root"></div>
-    <!--
-      Static Netlify Forms registration (SPA).
-      Netlify only detects forms present in built HTML; the React form posts the same field names.
-    -->
-    <form name="brief-klien" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="brief-klien" />
-      <input name="bot-field" />
-      <input name="nama" />
-      <input name="email" />
-      <input name="whatsapp" />
-      <input name="bisnis" />
-      <input name="jenis_usaha" />
-      <input name="jenis_proyek" />
-      <input name="tujuan_website" />
-      <input name="jenis_website" />
-      <input name="halaman" />
-      <input name="fitur" />
-      <input name="punya_domain" />
-      <input name="deadline" />
-      <input name="budget" />
-      <textarea name="pesan"></textarea>
-    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

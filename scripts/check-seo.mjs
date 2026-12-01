@@ -9,7 +9,8 @@ for (const route of ['', 'layanan', 'produk', 'portofolio', 'tentang', 'kontak']
   titles.add(title)
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `Expected one rendered H1: /${route}`)
   assert(!html.includes('<div id="root"></div>'), `Empty React shell: /${route}`)
-  assert(html.includes(`rel="canonical" href="https://idkasolutions.netlify.app/${route}"`))
+  assert(html.includes(`rel="canonical" href="https://idka-solutions.web.id/${route}"`))
+  assert(!html.includes('https://idkasolutions.netlify.app'), `Old domain in SEO HTML: /${route}`)
   assert(html.includes('name="robots" content="index, follow"'))
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     JSON.parse(json)
@@ -26,5 +27,10 @@ const internal = await readFile('dist/ig-posts/index.html', 'utf8')
 assert(internal.includes('noindex, nofollow'))
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 assert.equal((sitemap.match(/<loc>/g) ?? []).length, 6)
+for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
+  assert.equal(new URL(url).origin, 'https://idka-solutions.web.id', `Wrong sitemap domain: ${url}`)
+}
 assert(!sitemap.includes('/404') && !sitemap.includes('/ig-posts'))
-console.log('404, internal preview, and sitemap OK')
+const robots = await readFile('dist/robots.txt', 'utf8')
+assert(robots.includes('Sitemap: https://idka-solutions.web.id/sitemap.xml'))
+console.log('404, internal preview, sitemap, and robots.txt OK')
